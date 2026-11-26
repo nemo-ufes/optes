@@ -1,0 +1,11 @@
+tonto_modules
+arquivos/
+.claude
+.codex
+.github
+.tonto
+.venv
+venv
+node_modules
+.cursorignore
+.mcp.json

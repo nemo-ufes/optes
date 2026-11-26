@@ -1,0 +1,11 @@
+Data ;  base-despesas.RegistroDeOrcamentoDeExecucao.data
+ValorEmpenho ;  base-despesas.RegistroDeOrcamentoDeExecucao.valorAtrelado.valorEmpenho
+ValorLiquidado ;  base-despesas.RegistroDeOrcamentoDeExecucao.valorAtrelado.valorLiquidado
+ValorPago ;  base-despesas.RegistroDeOrcamentoDeExecucao.valorAtrelado.valorPago
+ValorRap ;  base-despesas.RegistroDeOrcamentoDeExecucao.valorAtrelado.valorRap
+ValorOrcadoInicial ;  base-despesas.RegistroDeOrcamentoDeExecucao.valorAtrelado.valorOrcadoInicial
+ValorOrcado ;  base-despesas.RegistroDeOrcamentoDeExecucao.valorAtrelado.valorOrcado
+CodigoUnidadeGestora ; base-despesas.UnidadeGestoraNaDespesa.codigo
+UnidadeGestora ; base-despesas.UnidadeGestoraNaDespesa.descricao
+SiglaUnidadeGestora ; base-despesas.UnidadeGestoraNaDespesa.sigla
+Id ;  base-despesas.RegistroDeOrcamentoDeExecucao.idRegistro
