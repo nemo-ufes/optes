@@ -59,4 +59,4 @@ A contribuição para esta ontologia deve seguir a lógica de modelagem adotada 
 
 ## Processo de construção da ontologia
 
-O desenvolvimento dos pacotes da ontologia segue uma abordagem iterativa, incremental e orientada tanto pela fundamentação normativa quanto pela evidência dos dados reais publicados no portal. O fluxo metodológico está descrito no documento que descreve a [metodologia](../documentacaoOntologia/metodo/doc-entrega-bases.pdf)
+O desenvolvimento dos pacotes da ontologia segue uma abordagem iterativa, incremental e orientada tanto pela fundamentação normativa quanto pela evidência dos dados reais publicados no portal. O fluxo metodológico de construção da ontologia de referência está descrito no documento que descreve a [metodologia](../documentacaoOntologia/metodo/doc-entrega-bases.pdf), especificamente na **Seção 3.1. Construção da ontologia de referência**.

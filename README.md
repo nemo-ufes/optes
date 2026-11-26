@@ -19,7 +19,7 @@ Como artefatos principais, o repositório entrega:
 
 
 
-### Descrição dos Diretórios
+### Descrição dos Subdiretórios
 
 * **`docs/`**: Contém os arquivos estáticos utilizados pelo GitHub Pages para disponibilizar a documentação navegável da ontologia, bem como os arquivos `.ttl` correspondentes à ontologia operacional (T-Box) gerados em OWL/gUFO.
 
@@ -31,7 +31,7 @@ Como artefatos principais, o repositório entrega:
 
 
 
-* **`tonto/`**: Armazena o código-fonte da ontologia de referência escrito em Tonto, organizado modularmente entre o pacote compartilhado (`nucleo/`) e os pacotes específicos de domínio (`bases/receitas/` e `bases/despesas/`).
+* **`tonto/`**: Armazena o código-fonte da ontologia de referência escrito em Tonto, organizado modularmente entre o pacote compartilhado (`nucleo/`) e os pacotes específicos de domínio (`bases/receitas/` e `bases/despesas/`). Para mais informações, leia o [README.md](tonto/README.md) contido no diretório.
 
 
 * **`ontologiaDados/`**: Destinado aos arquivos RDF serializados em Turtle (`.ttl`) resultantes do mapeamento e transformação dos dados abertos do Portal da Transparência (A-Box).
