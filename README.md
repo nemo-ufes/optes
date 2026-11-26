@@ -8,8 +8,8 @@ A **OPTES** é uma ontologia desenvolvida no âmbito do projeto *Melhoria da Mat
 Construída a partir do método **SABiOx** (*Extended Systematic Approach for Building Ontologies*), a ontologia é estruturada de forma modular em três subdomínios principais:
 
 1. **Núcleo (`nucleo`):** O subdomínio nucleo reúne requisitos relacionados a conceitos que podem ser compartilhados por diferentes conjuntos de dados do Portal da Transparência..
-2. **Receitas (`base-receitas`):** O subdomínio base-receitas visa estabelecer os conceitos centrais necessárias para compreender o que é uma receita pública e como conceitos relacionados estão envolvidos, especialmente as Unidades Gestoras..
-3. **Despesas (`base-despesas`):** O subdomínio base-despesas visa estabelecer os conceitos centrais necessárias para compreender o que é uma despesa pública, quais são seus subtipos e como conceitos relacionados estão envolvidos.
+2. **Receitas (`base-receitas`):** O subdomínio base-receitas visa estabelecer os conceitos centrais necessáriis para compreender o que é uma receita pública e como conceitos relacionados estão envolvidos, especialmente as Unidades Gestoras..
+3. **Despesas (`base-despesas`):** O subdomínio base-despesas visa estabelecer os conceitos centrais necessáriis para compreender o que é uma despesa pública, quais são seus subtipos e como conceitos relacionados estão envolvidos.
 
 Como artefatos principais, o repositório entrega:
 * **Ontologia de Referência:** Modelos conceituais fundamentados na **UFO** (*Unified Foundational Ontology*), especificados na linguagem **OntoUML** por meio da sintaxe textual **Tonto**.
