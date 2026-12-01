@@ -193,12 +193,10 @@ def exportar_ontologia_operacional(
     with open(json_path, "r", encoding="utf-8") as f:
         config_tonto: Dict[str, Any] = json.load(f)
 
-    ontology_name = config_tonto.get("ontologyName", "Ontologia do Portal da Transparência do ES")
-    ontology_acronym = config_tonto.get("ontologyAcronym", "OPTES")
+    ontology_name = config_tonto.get("ontologyName", "")
+    ontology_acronym = config_tonto.get("ontologyAcronym", "")
     authors: list[str] = config_tonto.get("authors", [])
-    ontology_desc = _escapar_turtle_string(
-        config_tonto.get("description") or config_tonto.get("moduleDescription") or ontology_name
-    )
+    ontology_desc = config_tonto.get("ontologyPurpose", "")
 
     out_dir_path.mkdir(parents=True, exist_ok=True)
     ttl_file = out_dir_path / "optes.ttl"
@@ -276,15 +274,24 @@ def exportar_ontologia_operacional(
             imports_formatados_lista.append("gufo:")
         imports_str = ", ".join(imports_formatados_lista)
 
+    #     bloco_ontologia = f"""<{ont_uri_str}> a owl:Ontology ;
+    # rdfs:label "{label_ontologia}"@pt-br ;
+    # dcterms:creator {autores_formatados} ;
+    # dcterms:description "{ontology_desc}"@pt-br ;
+    # dcterms:title "{titulo_completo}"@pt-br ;
+    # vann:preferredNamespacePrefix "{pref_prefix}" ;
+    # vann:preferredNamespaceUri "{pref_uri}" ;
+    # rdfs:comment "{ontology_desc}"@pt-br ;
+    # owl:imports {imports_str} ."""
+
         bloco_ontologia = f"""<{ont_uri_str}> a owl:Ontology ;
-    rdfs:label "{label_ontologia}"@pt-br ;
-    dcterms:creator {autores_formatados} ;
-    dcterms:description "{ontology_desc}"@pt-br ;
-    dcterms:title "{titulo_completo}"@pt-br ;
-    vann:preferredNamespacePrefix "{pref_prefix}" ;
-    vann:preferredNamespaceUri "{pref_uri}" ;
-    rdfs:comment "{ontology_desc}"@pt-br ;
-    owl:imports {imports_str} ."""
+            rdfs:label "{label_ontologia}"@pt-br ;
+            dcterms:creator {autores_formatados} ;
+            dcterms:description "{ontology_desc}"@pt-br ;
+            dcterms:comment "O nome completo da ontologia é: {titulo_completo}"@pt-br ;
+            vann:preferredNamespacePrefix "{pref_prefix}" ;
+            vann:preferredNamespaceUri "{pref_uri}" ;
+            owl:imports {imports_str} ."""
 
         corpo_limpo = "\n".join(linhas_corpo).lstrip("\n")
         conteudo_final = (

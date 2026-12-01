@@ -8,19 +8,18 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
 <https://example.org/ontologia-portal-transparencia-es> a owl:Ontology ;
-    rdfs:label "OPTES"@pt-br ;
-    dcterms:creator "César Bernabé",
+            rdfs:label "OPTES"@pt-br ;
+            dcterms:creator "César Bernabé",
         "Fábio Cipriano Soave",
         "Miguel Gewer de Oliveira",
         "Renzo H. Guzzo Leão",
         "Veruska Zamborlini",
         "Vítor E. Silva Souza" ;
-    dcterms:description "Ontologia do Portal da Transparência do ES"@pt-br ;
-    dcterms:title "Ontologia do Portal da Transparência do ES (OPTES)"@pt-br ;
-    vann:preferredNamespacePrefix "optes" ;
-    vann:preferredNamespaceUri "https://example.org/ontologia-portal-transparencia-es#" ;
-    rdfs:comment "Ontologia do Portal da Transparência do ES"@pt-br ;
-    owl:imports gufo: .
+            dcterms:description "O propósito da ontologia é representar os conceitos relacionados aos dados publicados no Portal da Transparência do Poder Executivo do Estado do Espírito Santo, bem como os conceitos necessários à interpretação dessas informações, considerando os diferentes domínios de informação governamental e os elementos conceituais compartilhados entre eles (what); de modo a estabelecer uma conceituação explícita e compartilhada que apoie a compreensão das bases por usuários humanos, a integração semântica entre diferentes conjuntos de dados e a posterior representação dos dados por meio de tecnologias da Web Semântica (for what); visando reduzir ambiguidades na interpretação dos dados, favorecer sua interoperabilidade semântica com dados internos e externos e ampliar as possibilidades de integração, consulta e reutilização automatizada das informações publicadas (why)."@pt-br ;
+            dcterms:comment "O nome completo da ontologia é: Ontologia do Portal da Transparência do ES (OPTES)"@pt-br ;
+            vann:preferredNamespacePrefix "optes" ;
+            vann:preferredNamespaceUri "https://example.org/ontologia-portal-transparencia-es#" ;
+            owl:imports gufo: .
 
 vann:preferredNamespacePrefix a owl:AnnotationProperty .
 
