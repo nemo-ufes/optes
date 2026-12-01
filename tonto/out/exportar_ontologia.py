@@ -4,6 +4,7 @@ import shutil
 from pathlib import Path
 from typing import Optional, Dict, Any
 import rdflib
+import re
 from rdflib.namespace import OWL, RDF, RDFS, DCTERMS, VANN
 
 _PREFIX_OUTPUT_DIR = "./diagramas"
@@ -106,48 +107,48 @@ def exportarNucleo():
 
 def exportarReceitas():
     exportar_diagramas_com_tonto_view(
-                input_path="../src/bases/receitas/base-receitas.tonto",
+                input_path="../src/bases/receitas/receitas.tonto",
                 output_dir=_PREFIX_OUTPUT_DIR+_PREFIX_RECEITAS,
-                view_file="../src/bases/receitas/views/versoes_da_view/base-receitas_SEM_atributos.tontoview"
+                view_file="../src/bases/receitas/views/versoes_da_view/receitas_SEM_atributos.tontoview"
         )
     exportar_diagramas_com_tonto_view(
-            input_path="../src/bases/receitas/base-receitas.tonto",
+            input_path="../src/bases/receitas/receitas.tonto",
             output_dir=_PREFIX_OUTPUT_DIR+_PREFIX_RECEITAS,
-            output_name="base-receitas-atributos",
-            view_file="../src/bases/receitas/views/versoes_da_view/base-receitas_COM_atributos.tontoview"
+            output_name="receitas-atributos",
+            view_file="../src/bases/receitas/views/versoes_da_view/receitas_COM_atributos.tontoview"
         )
 
 
 def exportarDespesas():
     exportar_diagramas_com_tonto_view(
-                input_path="../src/bases/despesas/base-despesas.tonto",
+                input_path="../src/bases/despesas/despesas.tonto",
                 output_dir=_PREFIX_OUTPUT_DIR+_PREFIX_DESPESAS,
-                output_name="base-despesas",
-                view_file="../src/bases/despesas/views/versoes_da_view/base-despesas.tontoview"
+                output_name="despesas",
+                view_file="../src/bases/despesas/views/versoes_da_view/despesas.tontoview"
         )
     exportar_diagramas_com_tonto_view(
-                input_path="../src/bases/despesas/base-despesas.tonto",
+                input_path="../src/bases/despesas/despesas.tonto",
                 output_dir=_PREFIX_OUTPUT_DIR+_PREFIX_DESPESAS,
-                output_name="base-despesas-atributos",
-                view_file="../src/bases/despesas/views/versoes_da_view/base-despesas-atributos.tontoview"
+                output_name="despesas-atributos",
+                view_file="../src/bases/despesas/views/versoes_da_view/despesas-atributos.tontoview"
         )
     exportar_diagramas_com_tonto_view(
-                    input_path="../src/bases/despesas/base-despesas.tonto",
+                    input_path="../src/bases/despesas/despesas.tonto",
                     output_dir=_PREFIX_OUTPUT_DIR+_PREFIX_DESPESAS,
-                    output_name="base-despesas-conceitos-centrais",
-                    view_file="../src/bases/despesas/views/versoes_da_view/base-despesas-conceitos-centrais.tontoview"
+                    output_name="despesas-conceitos-centrais",
+                    view_file="../src/bases/despesas/views/versoes_da_view/despesas-conceitos-centrais.tontoview"
         )
     exportar_diagramas_com_tonto_view(
-                        input_path="../src/bases/despesas/base-despesas.tonto",
+                        input_path="../src/bases/despesas/despesas.tonto",
                         output_dir=_PREFIX_OUTPUT_DIR+_PREFIX_DESPESAS,
-                        output_name="base-despesas-tipos-de-registro",
-                        view_file="../src/bases/despesas/views/versoes_da_view/base-despesas-tipos-de-registro.tontoview"
+                        output_name="despesas-tipos-de-registro",
+                        view_file="../src/bases/despesas/views/versoes_da_view/despesas-tipos-de-registro.tontoview"
             )
     exportar_diagramas_com_tonto_view(
-                        input_path="../src/bases/despesas/base-despesas.tonto",
+                        input_path="../src/bases/despesas/despesas.tonto",
                         output_dir=_PREFIX_OUTPUT_DIR+_PREFIX_DESPESAS,
-                        output_name="base-despesas-classificadores",
-                        view_file="../src/bases/despesas/views/versoes_da_view/base-despesas-classificadores.tontoview"
+                        output_name="despesas-classificadores",
+                        view_file="../src/bases/despesas/views/versoes_da_view/despesas-classificadores.tontoview"
             )
 
 def exportarDiagramas():
@@ -173,8 +174,8 @@ def exportar_ontologia_operacional(
     tonto_json_path: str = "../tonto.json"
 ):
     """
-    Lê tonto.json, exporta exclusivamente os arquivos .tonto listados em 'packages'
-    e posiciona o cabeçalho owl:Ontology com todos os metadados do módulo logo após os prefixos.
+    Lê tonto.json, exporta exclusivamente <src_dir>/optes.tonto para Turtle
+    e posiciona o cabeçalho owl:Ontology com os metadados da ontologia logo após os prefixos.
     """
     root_path = Path(src_dir).resolve()
     out_dir_path = Path(output_dir).resolve()
@@ -185,155 +186,126 @@ def exportar_ontologia_operacional(
     if not json_path.exists():
         raise FileNotFoundError(f"Arquivo tonto.json não encontrado: {json_path}")
 
+    optes_file = root_path / "optes.tonto"
+    if not optes_file.exists():
+        raise FileNotFoundError(f"Arquivo optes.tonto não encontrado em: {optes_file}")
+
     with open(json_path, "r", encoding="utf-8") as f:
         config_tonto: Dict[str, Any] = json.load(f)
 
-    packages: Dict[str, Dict[str, Any]] = config_tonto.get("packages", {})
     ontology_name = config_tonto.get("ontologyName", "Ontologia do Portal da Transparência do ES")
     ontology_acronym = config_tonto.get("ontologyAcronym", "OPTES")
     authors: list[str] = config_tonto.get("authors", [])
-
-    if not packages:
-        print("Nenhum módulo encontrado em 'packages' no tonto.json.")
-        return
+    ontology_desc = _escapar_turtle_string(
+        config_tonto.get("description") or config_tonto.get("moduleDescription") or ontology_name
+    )
 
     out_dir_path.mkdir(parents=True, exist_ok=True)
-
-    todos_tonto_files = list(root_path.glob("**/*.tonto"))
-    tonto_files_filtrados = [f for f in todos_tonto_files if f.stem in packages]
-
-    if not tonto_files_filtrados:
-        print(f"Nenhum arquivo .tonto correspondente aos pacotes {list(packages.keys())} encontrado em: {root_path}")
-        return
+    ttl_file = out_dir_path / "optes.ttl"
 
     try:
-        print(f"Exportando {len(tonto_files_filtrados)} módulos definidos em packages: {[f.stem for f in tonto_files_filtrados]}")
+        print(f"Exportando {optes_file.name} para Turtle...")
 
-        paths_str = [str(f) for f in tonto_files_filtrados]
-        cmd_parts = ["npx", "tonto", "gufo"] + paths_str + [f"--out-dir={str(out_dir_path)}"]
+        cmd_parts = ["npx", "tonto", "gufo", str(optes_file), f"--out-dir={str(out_dir_path)}"]
         cmd_str = " ".join([f'"{p}"' if " " in p else p for p in cmd_parts])
 
         subprocess.run(cmd_str, shell=True, check=True, text=True)
 
-        # Pós-processamento: reconstrói o cabeçalho owl:Ontology logo após os prefixos
-        for modulo_key, dados_modulo in packages.items():
-            ttl_file = out_dir_path / f"{modulo_key}.ttl"
-            if not ttl_file.exists():
-                print(f"Aviso: Arquivo esperado {ttl_file.name} não foi gerado.")
-                continue
+        if not ttl_file.exists():
+            print(f"Aviso: Arquivo esperado {ttl_file.name} não foi gerado.")
+            return
 
-            g = rdflib.Graph()
-            g.parse(str(ttl_file), format="turtle")
+        g = rdflib.Graph()
+        g.parse(str(ttl_file), format="turtle")
 
-            # Garante os namespaces necessários no grafo
-            g.bind("dcterms", DCTERMS)
-            g.bind("vann", VANN)
-            g.bind("owl", OWL)
-            g.bind("rdfs", RDFS)
+        g.bind("dcterms", DCTERMS)
+        g.bind("vann", VANN)
+        g.bind("owl", OWL)
+        g.bind("rdfs", RDFS)
 
-            # Recupera a URI da ontologia e os owl:imports existentes (ex: gufo:, nucleo:, etc.)
-            ontologias = list(g.subjects(RDF.type, OWL.Ontology))
-            if ontologias:
-                ont_uri = ontologias[0]
-                ont_uri_str = str(ont_uri)
-                imports_existentes = list(g.objects(ont_uri, OWL.imports))
-                # Remove o bloco owl:Ontology antigo do grafo para não duplicar no corpo
-                g.remove((ont_uri, None, None))
+        ontologias = list(g.subjects(RDF.type, OWL.Ontology))
+        if ontologias:
+            ont_uri = ontologias[0]
+            ont_uri_str = str(ont_uri)
+            imports_existentes = list(g.objects(ont_uri, OWL.imports))
+            g.remove((ont_uri, None, None))
+        else:
+            ont_uri_str = "https://example.org/ontologia-portal-transparencia-es/optes"
+            imports_existentes = [rdflib.URIRef("http://purl.org/nemo/gufo#")]
+
+        ttl_sem_cabecalho = g.serialize(format="turtle")
+
+        linhas = ttl_sem_cabecalho.splitlines()
+        linhas_prefixos = []
+        linhas_corpo = []
+        for linha in linhas:
+            if linha.strip().startswith("@prefix") or linha.strip().startswith("PREFIX"):
+                linhas_prefixos.append(linha)
             else:
-                ont_uri_str = f"https://example.org/ontologia-portal-transparencia-es/{modulo_key}"
-                imports_existentes = [rdflib.URIRef("http://purl.org/nemo/gufo#")]
+                linhas_corpo.append(linha)
 
-            # Serializa o restante do grafo sem o bloco owl:Ontology
-            ttl_sem_cabecalho = g.serialize(format="turtle")
+        texto_prefixos = "\n".join(linhas_prefixos)
+        if "dcterms:" not in texto_prefixos:
+            linhas_prefixos.append("@prefix dcterms: <http://purl.org/dc/terms/> .")
+        if "vann:" not in texto_prefixos:
+            linhas_prefixos.append("@prefix vann: <http://purl.org/vocab/vann/> .")
 
-            # Separa as linhas de @prefix do restante das triplas
-            linhas = ttl_sem_cabecalho.splitlines()
-            linhas_prefixos = []
-            linhas_corpo = []
-            for linha in linhas:
-                if linha.strip().startswith("@prefix") or linha.strip().startswith("PREFIX"):
-                    linhas_prefixos.append(linha)
-                else:
-                    linhas_corpo.append(linha)
+        label_ontologia = _escapar_turtle_string(ontology_acronym)
+        titulo_completo = _escapar_turtle_string(f"{ontology_name} ({ontology_acronym})")
 
-            # Garante que os prefixos dcterms: e vann: estejam declarados no topo
-            texto_prefixos = "\n".join(linhas_prefixos)
-            if "dcterms:" not in texto_prefixos:
-                linhas_prefixos.append("@prefix dcterms: <http://purl.org/dc/terms/> .")
-            if "vann:" not in texto_prefixos:
-                linhas_prefixos.append("@prefix vann: <http://purl.org/vocab/vann/> .")
+        pref_prefix = ontology_acronym.lower()
+        for pfx, ns in g.namespaces():
+            if str(ns).rstrip("#/") == ont_uri_str.rstrip("#/") and pfx:
+                pref_prefix = pfx
+                break
 
-            # Prepara os dados específicos deste módulo
-            module_desc = _escapar_turtle_string(dados_modulo.get("moduleDescription", ""))
-            module_authors = dados_modulo.get("authors", authors)
+        pref_uri = ont_uri_str if ont_uri_str.endswith(("#", "/")) else f"{ont_uri_str}#"
 
-            module_name = dados_modulo.get("moduleName", modulo_key)
-            label_modulo = _escapar_turtle_string(f"{ontology_acronym}:{module_name}")
-            titulo_completo = _escapar_turtle_string(
-                f"{ontology_name} ({ontology_acronym}) - Módulo {module_name}"
-            )
+        autores_formatados = ",\n        ".join(
+            f'"{_escapar_turtle_string(a)}"' for a in authors
+        )
 
-            # Prefixo preferencial sem hífen para seguir convenção Turtle (ex: base-receitas -> basereceitas ou conforme o .ttl)
-            pref_prefix = modulo_key.replace("-", "")
-            for pfx, ns in g.namespaces():
-                if str(ns).rstrip("#/") == ont_uri_str.rstrip("#/") and pfx:
-                    pref_prefix = pfx
-                    break
-
-            pref_uri = ont_uri_str if ont_uri_str.endswith(("#", "/")) else f"{ont_uri_str}#"
-
-            # Formata os autores
-            autores_formatados = ",\n        ".join(
-                f'"{_escapar_turtle_string(a)}"' for a in module_authors
-            )
-
-            # Formata os owl:imports preservando gufo: e eventuais imports de outros módulos
-            imports_formatados_lista = []
-            for imp in imports_existentes:
-                imp_str = str(imp)
-                if imp_str == "http://purl.org/nemo/gufo#":
-                    imports_formatados_lista.append("gufo:")
-                else:
-                    imports_formatados_lista.append(f"<{imp_str}>")
-            if not imports_formatados_lista:
+        imports_formatados_lista = []
+        for imp in imports_existentes:
+            imp_str = str(imp)
+            if imp_str == "http://purl.org/nemo/gufo#":
                 imports_formatados_lista.append("gufo:")
-            imports_str = ", ".join(imports_formatados_lista)
+            else:
+                imports_formatados_lista.append(f"<{imp_str}>")
+        if not imports_formatados_lista:
+            imports_formatados_lista.append("gufo:")
+        imports_str = ", ".join(imports_formatados_lista)
 
-            # Monta o bloco owl:Ontology exatamente no padrão solicitado
-            bloco_ontologia = f"""<{ont_uri_str}> a owl:Ontology ;
-    rdfs:label "{label_modulo}"@pt-br ;
+        bloco_ontologia = f"""<{ont_uri_str}> a owl:Ontology ;
+    rdfs:label "{label_ontologia}"@pt-br ;
     dcterms:creator {autores_formatados} ;
-    dcterms:description "{module_desc}"@pt-br ;
+    dcterms:description "{ontology_desc}"@pt-br ;
     dcterms:title "{titulo_completo}"@pt-br ;
     vann:preferredNamespacePrefix "{pref_prefix}" ;
     vann:preferredNamespaceUri "{pref_uri}" ;
-    rdfs:comment "{module_desc}"@pt-br ;
+    rdfs:comment "{ontology_desc}"@pt-br ;
     owl:imports {imports_str} ."""
 
-            # Junta prefixos + bloco owl:Ontology + restante das triplas
-            corpo_limpo = "\n".join(linhas_corpo).lstrip("\n")
-            conteudo_final = (
-                "\n".join(linhas_prefixos)
-                + "\n\n"
-                + bloco_ontologia
-                + "\n\n"
-                + corpo_limpo
-                + "\n"
-            )
+        corpo_limpo = "\n".join(linhas_corpo).lstrip("\n")
+        conteudo_final = (
+            "\n".join(linhas_prefixos)
+            + "\n\n"
+            + bloco_ontologia
+            + "\n\n"
+            + corpo_limpo
+            + "\n"
+        )
 
-            with open(ttl_file, "w", encoding="utf-8") as f_out:
-                f_out.write(conteudo_final)
+        with open(ttl_file, "w", encoding="utf-8") as f_out:
+            f_out.write(conteudo_final)
 
-            print(f"Metadados e descrição posicionados após os prefixos em: {ttl_file.name}")
-
-        print(f"Ontologias operacionais exportadas com sucesso para: {out_dir_path}")
+        print(f"Metadados posicionados após os prefixos em: {ttl_file.name}")
+        print(f"Ontologia operacional exportada com sucesso para: {ttl_file}")
 
     except subprocess.CalledProcessError as e:
-        print(f"Erro ao exportar as ontologias para Turtle: {e}")
+        print(f"Erro ao exportar a ontologia para Turtle: {e}")
     except FileNotFoundError:
         print("Erro: O comando 'npx' não foi encontrado no PATH. Verifique se o Node.js está instalado.")
-
-
 
 
 def escapar_latex(texto: str) -> str:
@@ -359,71 +331,105 @@ def escapar_latex(texto: str) -> str:
 
 
 def gerar_dicionario_latex(
-    caminho_ttl: str, caminho_saida: str, idioma_preferido: str = "pt"
+    caminho_tonto: str, caminho_saida: str, idioma_preferido: str = "pt"
 ):
-  """Lê um arquivo .ttl usando rdflib, filtra estritamente instâncias de owl:Class
+  """Lê um arquivo .tonto, extrai conceitos/classes com seus comentários
 
-  e gera o arquivo de saída com as linhas da tabela LaTeX.
+  (incluindo múltiplas linhas sob @pt-br, @en ou continuações) e gera o arquivo
+  de saída com as linhas da tabela LaTeX no mesmo formato.
   """
-  g = rdflib.Graph()
-  g.parse(caminho_ttl, format="turtle")
+  conteudo = Path(caminho_tonto).read_text(encoding="utf-8")
 
+  estereotipos_classe = (
+      r"(?:kind|subkind|role|phase|mixin|roleMixin|phaseMixin|"
+      r"category|relator|mode|quality|quantity|collective|event|"
+      r"situation|process|datatype|enumeration|type|abstract)"
+  )
+
+  padrao_bloco = re.compile(
+      rf"(?ms)((?:^[ \t]*///[^\n]*\n)+)[ \t]*{estereotipos_classe}\s+([A-Za-z_][A-Za-z0-9_]*)\b"
+  )
+
+  idioma_alvo = idioma_preferido.lower().replace("_", "-")
   linhas_tabela = []
+  vistos = set()
 
-  # Filtra apenas entidades que são instâncias de owl:Class
-  classes = set(g.subjects(RDF.type, OWL.Class))
+  for match in padrao_bloco.finditer(conteudo):
+    bloco_comentarios, nome_classe = match.groups()
+    if nome_classe in vistos:
+      continue
+    vistos.add(nome_classe)
 
-  for entidade in sorted(classes, key=str):
-    labels = list(g.objects(entidade, RDFS.label))
-    comments = list(g.objects(entidade, RDFS.comment))
+    linhas_doc = [
+        re.sub(r"^[ \t]*///[ \t]?", "", linha).strip()
+        for linha in bloco_comentarios.splitlines()
+    ]
 
-    def escolher_texto(literais):
-      if not literais:
-        return ""
-      # Tenta priorizar o idioma escolhido (ex: 'pt', 'pt-br')
-      for lit in literais:
-        if (
-            hasattr(lit, "language")
-            and lit.language
-            and idioma_preferido in lit.language.lower()
-        ):
-          return str(lit)
-      # Fallback para o primeiro literal disponível
-      return str(literais[0])
+    # Agrupa descrições por idioma (ex: 'pt-br', 'en', ou 'sem_idioma')
+    # suportando múltiplas linhas com a mesma tag e linhas seguintes sem tag
+    descricoes_por_idioma: dict[str, list[str]] = {}
+    idioma_atual: str | None = None
 
-    label_str = escapar_latex(escolher_texto(labels))
-    comment_str = escapar_latex(escolher_texto(comments))
+    for linha_doc in linhas_doc:
+      if not linha_doc:
+        continue
 
-    # Fallback caso a classe não tenha rdfs:label explícito
-    if not label_str and isinstance(entidade, rdflib.URIRef):
-      nome_uri = str(entidade).split("#")[-1].split("/")[-1]
-      label_str = escapar_latex(nome_uri)
+      m_lang = re.match(r"^@([A-Za-z-]+)\s*(.*)$", linha_doc)
+      if m_lang:
+        tag_lang = m_lang.group(1).lower()
+        texto_lang = m_lang.group(2).strip()
+        idioma_atual = tag_lang
+        if texto_lang:
+          descricoes_por_idioma.setdefault(idioma_atual, []).append(texto_lang)
+      else:
+        alvo_grupo = idioma_atual if idioma_atual is not None else "sem_idioma"
+        descricoes_por_idioma.setdefault(alvo_grupo, []).append(linha_doc)
 
-    # Formata a linha exatamente no padrão solicitado
+    # Seleciona as linhas correspondentes ao idioma_preferido (ex: 'pt' -> 'pt-br', 'pt', etc.)
+    partes_idioma_preferido: list[str] = []
+    for tag, trechos in descricoes_por_idioma.items():
+      if tag == idioma_alvo or tag.startswith(f"{idioma_alvo}-"):
+        partes_idioma_preferido.extend(trechos)
+
+    if partes_idioma_preferido:
+      comentario_escolhido = " ".join(partes_idioma_preferido)
+    elif idioma_alvo in descricoes_por_idioma:
+      comentario_escolhido = " ".join(descricoes_por_idioma[idioma_alvo])
+    elif "sem_idioma" in descricoes_por_idioma:
+      comentario_escolhido = " ".join(descricoes_por_idioma["sem_idioma"])
+    else:
+      comentario_escolhido = ""
+
+    label_str = escapar_latex(nome_classe)
+    comment_str = escapar_latex(comentario_escolhido)
+
     linha = f"\\seqsplit{{{label_str}}} &\n{comment_str} \n\\\\ \\hline\n"
-    linhas_tabela.append(linha)
+    linhas_tabela.append((nome_classe, linha))
 
-  # Escreve o resultado no arquivo de saída
-  with open(caminho_saida, "w", encoding="utf-8") as f:
-    f.write("\n".join(linhas_tabela))
+  linhas_ordenadas = [linha for _, linha in sorted(linhas_tabela, key=lambda x: x[0])]
+
+  saida_path = Path(caminho_saida)
+  saida_path.parent.mkdir(parents=True, exist_ok=True)
+  saida_path.write_text("\n".join(linhas_ordenadas), encoding="utf-8")
 
   print(
-      f"Arquivo '{caminho_saida}' gerado com sucesso ({len(linhas_tabela)}"
+      f"Arquivo '{caminho_saida}' gerado com sucesso ({len(linhas_ordenadas)}"
       " classes processadas)."
   )
+
 
 def gerar_dicionarios():
    file_in = "nucleo"
    gerar_dicionario_latex(
-      caminho_ttl=f"ttl/{file_in}.ttl", caminho_saida= f"{_PREFIX_OUTPUT_DICIONARIO}/{file_in}.tex"
+      caminho_tonto=f"../src/nucleo/{file_in}.tonto", caminho_saida= f"{_PREFIX_OUTPUT_DICIONARIO}/{file_in}.tex"
   )
-   file_in = "base-receitas"
+   file_in = "receitas"
    gerar_dicionario_latex(
-      caminho_ttl=f"ttl/{file_in}.ttl", caminho_saida= f"{_PREFIX_OUTPUT_DICIONARIO}/{file_in}.tex"
+      caminho_tonto=f"../src/bases/receitas/{file_in}.tonto", caminho_saida= f"{_PREFIX_OUTPUT_DICIONARIO}/{file_in}.tex"
   )
-   file_in = "base-despesas"
+   file_in = "despesas"
    gerar_dicionario_latex(
-      caminho_ttl=f"ttl/{file_in}.ttl", caminho_saida= f"{_PREFIX_OUTPUT_DICIONARIO}/{file_in}.tex"
+      caminho_tonto=f"../src/bases/despesas/{file_in}.tonto", caminho_saida= f"{_PREFIX_OUTPUT_DICIONARIO}/{file_in}.tex"
   )
 
 

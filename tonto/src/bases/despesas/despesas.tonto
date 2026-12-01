@@ -198,24 +198,18 @@ subkind RegistroDeOrcamentoDeExecucao specializes RegistroDeDespesaOrcamentaria{
     valorAtrelado: const ValorAtreladoNoOrcamentoDeExecucaoDeDespesa [1]
 }
 
-/// Conjunto de generalização dos diferentes tipos de arquivos da base de Despesas
+/// @pt-br Conjunto de generalização dos diferentes tipos de arquivos da base de Despesas
 disjoint genset RegistrosDaDespesa where RegistroDeDespesa, RegistroDeRestosAPagar, RegistroDeOrcamentoDeDespesa, RegistroDeOrcamentoDeExecucao specializes RegistroDeDespesaOrcamentaria
 
-// subkind RegistroDeDespesaOrcamentariaComOpcionais specializes RegistroDeDespesaOrcamentaria{
-//     [1..*] -- [0..1] (const) MicroRegiaoNaDespesa
-//     [1..*] -- [0..1] (const) MunicipioNaDespesa
-//     [1..*] -- [0..1] (const) BancoNaDespesa
-//     [1..*] -- [0..1] (const) ConcedorDeConvenio
-//     [1..*] -- [0..1] (const) RecebedorDeConvenio
-// }
 
-///@pt-br MicroRegião na despesa orçamentária
+
+/// @pt-br MicroRegião na despesa orçamentária
 role MicroRegiaoNaDespesa specializes nucleo.MicroRegiao
 
-///@pt-br Município na despesa orçamentária
+/// @pt-br Município na despesa orçamentária
 role MunicipioNaDespesa specializes nucleo.Municipio
 
-///@pt-br Banco na despesa orçamentária
+/// @pt-br Banco na despesa orçamentária
 role BancoNaDespesa specializes nucleo.Banco
 
 /// @pt-br Relator que associa a Despesa às classificações que possui.
@@ -229,9 +223,9 @@ relator ClassificacaoDoRegistroDeDespesaOrcamentaria {
     @mediation (const) [1..*]  -- [1] (const) EsferaOrcamentariaNaDespesa
 }
 
-///@pt-br Convenio que concede dinheiro à despesa orçamentária
+/// @pt-br Convenio que concede dinheiro à despesa orçamentária
 role ConcedorDeConvenio specializes nucleo.Convenio
-///@pt-br Convenio que recebe dinheiro da despesa orçamentária
+/// @pt-br Convenio que recebe dinheiro da despesa orçamentária
 role RecebedorDeConvenio specializes nucleo.Convenio
 
 
