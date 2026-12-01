@@ -183,12 +183,76 @@ def exportar_ontologia_operacional(
     if not json_path.exists():
         raise FileNotFoundError(f"Arquivo tonto.json não encontrado em: {json_path}")
 
+    config_tonto: Dict[str, Any] = json.loads(json_path.read_text(encoding="utf-8"))
+    ontology_name = config_tonto.get("ontologyName", "")
+    ontology_acronym = config_tonto.get("ontologyAcronym", "")
+    authors: list[str] = config_tonto.get("authors", [])
+    titulo_completo = f"{ontology_name} ({ontology_acronym})".strip()
 
     out_dir_path.mkdir(parents=True, exist_ok=True)
+    ttl_file = out_dir_path / "optes.ttl"
 
     try:
         cmd = f'npx tonto gufo "{optes_file}" "--out-dir={out_dir_path}"'
         subprocess.run(cmd, shell=True, check=True, text=True)
+
+        # --- Pós-processamento do arquivo .ttl ---
+        if ttl_file.exists():
+            conteudo = ttl_file.read_text(encoding="utf-8")
+
+            # 1. Garante que o prefixo dcterms existe no cabeçalho
+            if "@prefix dcterms:" not in conteudo:
+                conteudo = re.sub(
+                    r"(@prefix\s+owl:.*?\n)",
+                    r"\1@prefix dcterms: <http://purl.org/dc/terms/> .\n",
+                    conteudo,
+                    count=1,
+                )
+
+            # 2. Função que altera apenas o bloco 'a owl:Ontology'
+            def atualizar_bloco_ontologia(match: re.Match) -> str:
+                bloco = match.group(0)
+                novo_comment = f'rdfs:comment "O título completo da ontologia OPTES é \'{titulo_completo}\'"'
+
+                # Substitui o rdfs:comment existente (ou adiciona se não houver)
+                if re.search(r"rdfs:comment\s+", bloco):
+                    bloco = re.sub(
+                        r'rdfs:comment\s+(?:""".*?"""|".*?")(?:@[a-zA-Z-]+|\^\^[^\s;.,]+)?',
+                        novo_comment,
+                        bloco,
+                        count=1,
+                        flags=re.DOTALL,
+                    )
+                else:
+                    bloco = re.sub(
+                        r"(a\s+owl:Ontology\s*;)",
+                        rf"\1\n    {novo_comment} ;",
+                        bloco,
+                        count=1,
+                    )
+
+                # Adiciona dcterms:creator antes do ponto final do bloco
+                if authors:
+                    autores_formatados = ", ".join(f'"{autor}"' for autor in authors)
+                    bloco = re.sub(
+                        r"\s*\.\s*$",
+                        f" ;\n    dcterms:creator {autores_formatados} .\n",
+                        bloco,
+                    )
+
+                return bloco
+
+            # Localiza desde a URI sujeito até o '.' que encerra a declaração da owl:Ontology
+            conteudo = re.sub(
+                r"^[^\s#][^\n]*?\ba\s+owl:Ontology\b.*?\s*\.\s*$",
+                atualizar_bloco_ontologia,
+                conteudo,
+                count=1,
+                flags=re.MULTILINE | re.DOTALL,
+            )
+
+            ttl_file.write_text(conteudo, encoding="utf-8")
+
 
     except subprocess.CalledProcessError as e:
         print(f"Erro ao exportar a ontologia para Turtle: {e}")
