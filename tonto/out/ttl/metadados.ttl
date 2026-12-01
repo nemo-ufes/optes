@@ -1,0 +1,7 @@
+  rdfs:comment "O título completo da ontologia OPTES é 'Ontologia do Portal da Transparência do Estado do Espírito Santo (OPTES)'."@pt-br ;
+  dcterms:creator "César Bernabé",
+    "Fábio Cipriano Soave",
+    "Miguel Gewer de Oliveira",
+    "Renzo H. Guzzo Leão",
+    "Veruska Zamborlini",
+    "Vítor E. Silva Souza".

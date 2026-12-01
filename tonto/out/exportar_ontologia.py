@@ -171,148 +171,32 @@ def _escapar_turtle_string(texto: str) -> str:
 def exportar_ontologia_operacional(
     src_dir: str = "../src",
     output_dir: str = "./ttl",
-    tonto_json_path: str = "../tonto.json"
-):
-    """
-    Lê tonto.json, exporta exclusivamente <src_dir>/optes.tonto para Turtle
-    e posiciona o cabeçalho owl:Ontology com os metadados da ontologia logo após os prefixos.
-    """
-    root_path = Path(src_dir).resolve()
+    tonto_json_path: str = "../tonto.json",
+) -> None:
+    """Exporta src/optes.tonto para Turtle, atualiza metadados e mantém owl:Ontology após os prefixos."""
+    optes_file = Path(src_dir).resolve() / "optes.tonto"
     out_dir_path = Path(output_dir).resolve()
     json_path = Path(tonto_json_path).resolve()
 
-    if not root_path.exists():
-        raise FileNotFoundError(f"Diretório de origem não encontrado: {root_path}")
-    if not json_path.exists():
-        raise FileNotFoundError(f"Arquivo tonto.json não encontrado: {json_path}")
-
-    optes_file = root_path / "optes.tonto"
     if not optes_file.exists():
         raise FileNotFoundError(f"Arquivo optes.tonto não encontrado em: {optes_file}")
+    if not json_path.exists():
+        raise FileNotFoundError(f"Arquivo tonto.json não encontrado em: {json_path}")
 
-    with open(json_path, "r", encoding="utf-8") as f:
-        config_tonto: Dict[str, Any] = json.load(f)
-
-    ontology_name = config_tonto.get("ontologyName", "")
-    ontology_acronym = config_tonto.get("ontologyAcronym", "")
-    authors: list[str] = config_tonto.get("authors", [])
-    ontology_desc = config_tonto.get("ontologyPurpose", "")
 
     out_dir_path.mkdir(parents=True, exist_ok=True)
-    ttl_file = out_dir_path / "optes.ttl"
 
     try:
-        print(f"Exportando {optes_file.name} para Turtle...")
-
-        cmd_parts = ["npx", "tonto", "gufo", str(optes_file), f"--out-dir={str(out_dir_path)}"]
-        cmd_str = " ".join([f'"{p}"' if " " in p else p for p in cmd_parts])
-
-        subprocess.run(cmd_str, shell=True, check=True, text=True)
-
-        if not ttl_file.exists():
-            print(f"Aviso: Arquivo esperado {ttl_file.name} não foi gerado.")
-            return
-
-        g = rdflib.Graph()
-        g.parse(str(ttl_file), format="turtle")
-
-        g.bind("dcterms", DCTERMS)
-        g.bind("vann", VANN)
-        g.bind("owl", OWL)
-        g.bind("rdfs", RDFS)
-
-        ontologias = list(g.subjects(RDF.type, OWL.Ontology))
-        if ontologias:
-            ont_uri = ontologias[0]
-            ont_uri_str = str(ont_uri)
-            imports_existentes = list(g.objects(ont_uri, OWL.imports))
-            g.remove((ont_uri, None, None))
-        else:
-            ont_uri_str = "https://example.org/ontologia-portal-transparencia-es/optes"
-            imports_existentes = [rdflib.URIRef("http://purl.org/nemo/gufo#")]
-
-        ttl_sem_cabecalho = g.serialize(format="turtle")
-
-        linhas = ttl_sem_cabecalho.splitlines()
-        linhas_prefixos = []
-        linhas_corpo = []
-        for linha in linhas:
-            if linha.strip().startswith("@prefix") or linha.strip().startswith("PREFIX"):
-                linhas_prefixos.append(linha)
-            else:
-                linhas_corpo.append(linha)
-
-        texto_prefixos = "\n".join(linhas_prefixos)
-        if "dcterms:" not in texto_prefixos:
-            linhas_prefixos.append("@prefix dcterms: <http://purl.org/dc/terms/> .")
-        if "vann:" not in texto_prefixos:
-            linhas_prefixos.append("@prefix vann: <http://purl.org/vocab/vann/> .")
-
-        label_ontologia = _escapar_turtle_string(ontology_acronym)
-        titulo_completo = _escapar_turtle_string(f"{ontology_name} ({ontology_acronym})")
-
-        pref_prefix = ontology_acronym.lower()
-        for pfx, ns in g.namespaces():
-            if str(ns).rstrip("#/") == ont_uri_str.rstrip("#/") and pfx:
-                pref_prefix = pfx
-                break
-
-        pref_uri = ont_uri_str if ont_uri_str.endswith(("#", "/")) else f"{ont_uri_str}#"
-
-        autores_formatados = ",\n        ".join(
-            f'"{_escapar_turtle_string(a)}"' for a in authors
-        )
-
-        imports_formatados_lista = []
-        for imp in imports_existentes:
-            imp_str = str(imp)
-            if imp_str == "http://purl.org/nemo/gufo#":
-                imports_formatados_lista.append("gufo:")
-            else:
-                imports_formatados_lista.append(f"<{imp_str}>")
-        if not imports_formatados_lista:
-            imports_formatados_lista.append("gufo:")
-        imports_str = ", ".join(imports_formatados_lista)
-
-    #     bloco_ontologia = f"""<{ont_uri_str}> a owl:Ontology ;
-    # rdfs:label "{label_ontologia}"@pt-br ;
-    # dcterms:creator {autores_formatados} ;
-    # dcterms:description "{ontology_desc}"@pt-br ;
-    # dcterms:title "{titulo_completo}"@pt-br ;
-    # vann:preferredNamespacePrefix "{pref_prefix}" ;
-    # vann:preferredNamespaceUri "{pref_uri}" ;
-    # rdfs:comment "{ontology_desc}"@pt-br ;
-    # owl:imports {imports_str} ."""
-
-        bloco_ontologia = f"""<{ont_uri_str}> a owl:Ontology ;
-            rdfs:label "{label_ontologia}"@pt-br ;
-            dcterms:creator {autores_formatados} ;
-            dcterms:description "{ontology_desc}"@pt-br ;
-            dcterms:comment "O nome completo da ontologia é: {titulo_completo}"@pt-br ;
-            vann:preferredNamespacePrefix "{pref_prefix}" ;
-            vann:preferredNamespaceUri "{pref_uri}" ;
-            owl:imports {imports_str} ."""
-
-        corpo_limpo = "\n".join(linhas_corpo).lstrip("\n")
-        conteudo_final = (
-            "\n".join(linhas_prefixos)
-            + "\n\n"
-            + bloco_ontologia
-            + "\n\n"
-            + corpo_limpo
-            + "\n"
-        )
-
-        with open(ttl_file, "w", encoding="utf-8") as f_out:
-            f_out.write(conteudo_final)
-
-        print(f"Metadados posicionados após os prefixos em: {ttl_file.name}")
-        print(f"Ontologia operacional exportada com sucesso para: {ttl_file}")
+        cmd = f'npx tonto gufo "{optes_file}" "--out-dir={out_dir_path}"'
+        subprocess.run(cmd, shell=True, check=True, text=True)
 
     except subprocess.CalledProcessError as e:
         print(f"Erro ao exportar a ontologia para Turtle: {e}")
     except FileNotFoundError:
         print("Erro: O comando 'npx' não foi encontrado no PATH. Verifique se o Node.js está instalado.")
+        
+
+
 
 
 def escapar_latex(texto: str) -> str:
@@ -443,7 +327,7 @@ def gerar_dicionarios():
 
 # Exemplo de uso:
 if __name__ == "__main__":
-    exportarDiagramas()
+    #exportarDiagramas()
     exportar_ontologia_operacional()
-    gerar_dicionarios()
+    #gerar_dicionarios()
     

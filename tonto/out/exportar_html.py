@@ -55,12 +55,12 @@ def gerar_documentacao_html(
     './ttl/optes.ttl', gera a documentação HTML via pyLODE em './html/optes.html'
     e cria o index.html.
     """
-    json_path = Path(tonto_json_path).resolve()
+    # json_path = Path(tonto_json_path).resolve()
     ttl_path = Path(ttl_dir).resolve()
     docs_path = Path(output_docs_dir).resolve()
 
-    if not json_path.exists():
-        raise FileNotFoundError(f"Arquivo tonto.json não encontrado: {json_path}")
+    # if not json_path.exists():
+    #     raise FileNotFoundError(f"Arquivo tonto.json não encontrado: {json_path}")
 
     if not ttl_path.exists():
         print(f"Diretório de ontologias TTL não encontrado: {ttl_path}")
@@ -71,21 +71,9 @@ def gerar_documentacao_html(
         print(f"Arquivo '{optes_ttl.name}' não encontrado em: {ttl_path}")
         return
 
-    with open(json_path, "r", encoding="utf-8") as f:
-        config_tonto: Dict[str, Any] = json.load(f)
-
-    nome_ontologia = config_tonto.get("ontologyName", "")
-    sigla_ontologia = config_tonto.get("ontologyAcronym", "")
-    proposito_ontologia = config_tonto.get("ontologyPurpose", "")
-
-    if not nome_ontologia or not sigla_ontologia or not proposito_ontologia:
-        raise ValueError(
-            "Erro: Os campos 'ontologyName', 'ontologyAcronym' e 'ontologyPurpose' são obrigatórios no tonto.json!"
-        )
-
     docs_path.mkdir(parents=True, exist_ok=True)
 
-    nome_modulo = optes_ttl.stem
+    # nome_modulo = optes_ttl.stem
     arquivo_html_saida = docs_path / "index.html"
 
     print(f"Processando '{optes_ttl.name}' e gerando documentação HTML com pyLODE...")
@@ -96,17 +84,6 @@ def gerar_documentacao_html(
 
         # 1. Trata propriedades inversas anônimas gerando referências limpas
         g = tratar_propriedades_inversas(g)
-
-        # 2. Identifica a URI principal da ontologia e injeta metadados padrão apenas se ausentes
-        # ontologias = list(g.subjects(RDF.type, OWL.Ontology))
-        # if ontologias:
-        #     ont_uri = ontologias[0]
-        #     if not list(g.objects(ont_uri, DCTERMS.title)):
-        #         g.add((ont_uri, DCTERMS.title, rdflib.Literal(f"{nome_ontologia} ({sigla_ontologia})", lang="pt-br")))
-        #     if not list(g.objects(ont_uri, RDFS.comment)) and not list(g.objects(ont_uri, DCTERMS.description)):
-        #         g.add((ont_uri, RDFS.comment, rdflib.Literal(proposito_ontologia, lang="pt-br")))
-        #     # Evita que o pyLODE liste a sigla como segundo item em Title
-        #     g.remove((ont_uri, RDFS.label, None))
 
         # Salva o TTL temporário tratado
         ttl_temporario = docs_path / f"_temp_{optes_ttl.name}"
