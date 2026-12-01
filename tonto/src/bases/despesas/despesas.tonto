@@ -1,6 +1,5 @@
-/// @namespace https://example.org/ontologia-portal-transparencia-es/base-despesas#
-ontology base-despesas
-import nucleo from <../../nucleo/nucleo.tonto>
+package despesas in optes
+use nucleo
 
 /// @pt-br A despesa orçamentária pública é o conjunto de dispêndios realizados pelos entes públicos para o funcionamento e manutenção dos serviços públicos prestados à sociedade.
 /// Despesa orçamentária é toda transação que depende de autorização legislativa, na forma de consignação de dotação orçamentária, para ser efetivada.

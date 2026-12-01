@@ -1,0 +1,5 @@
+/// @namespace https://example.org/ontologia-portal-transparencia-es#
+ontology optes bundles
+    nucleo from <./nucleo/nucleo.tonto>
+    receitas from <bases/receitas/receitas.tonto>
+    despesas from <bases/despesas/despesas.tonto>

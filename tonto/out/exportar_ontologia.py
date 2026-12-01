@@ -167,7 +167,7 @@ def _escapar_turtle_string(texto: str) -> str:
         .strip()
     )
 
-def exportar_ontologias_operacionais(
+def exportar_ontologia_operacional(
     src_dir: str = "../src",
     output_dir: str = "./ttl",
     tonto_json_path: str = "../tonto.json"
@@ -431,6 +431,6 @@ def gerar_dicionarios():
 # Exemplo de uso:
 if __name__ == "__main__":
     exportarDiagramas()
-    exportar_ontologias_operacionais()
+    exportar_ontologia_operacional()
     gerar_dicionarios()
     
