@@ -5,7 +5,7 @@ O propósito da ontologia é representar os conceitos relacionados aos dados pub
 ## Resumo do repositório
 O repositório está organizado em três diretórios principais:
 - src: contém a ontologia de referência, desenvolvida na linguagem Tonto. É nesse diretório que ficam os arquivos-fonte que definem a modelagem conceitual da ontologia
-- out: contém o script responsável por gerar os artefatos da ontologia a partir da ontologia especificada em Tonto e gerar documentação PYLODE baseada nos arquivos .ttl
+- out: contém o script responsável por gerar os artefatos da ontologia a partir da ontologia especificada em Tonto e gerar documentação PYLODE baseada no arquivo optes.ttl
 - mapeamento: contém os mapeamentos entre as colunas dos arquivos originais das bases de dados do Portal da Transparência do Espírito Santo e as entidades e os atributos correspondentes na ontologia Tonto
 
 ## Resumo dos pacotes
@@ -28,10 +28,10 @@ O pacote `nucleo` atua como o alicerce conceitual e estrutural do ecossistema da
 
 
 
-### Pacote bases
-O pacote `bases` contém as ontologias de domínio específicas para cada conjunto de dados selecionado do Portal da Transparência. Cada módulo importa o pacote `nucleo` e especializa seus conceitos por meio de *roles*, *roleMixins* e *subkinds* para capturar o contexto específico das bases de dados:
+### Diretório bases
+O diretório `bases` contém as ontologias de domínio específicas para cada conjunto de dados selecionado do Portal da Transparência. Cada módulo usa o pacote `nucleo` e especializa seus conceitos por meio de *roles*, *roleMixins* e *subkinds* para capturar o contexto específico das bases de dados:
 
-#### [base-receitas](https://dados.es.gov.br/dataset/portal-da-transparencia-receitas): 
+#### [receitas](https://dados.es.gov.br/dataset/portal-da-transparencia-receitas): 
 Modela o domínio da **Receita Orçamentária** (`ReceitaOrcamentaria`) e suas classificações. A ontologia representa:
 
 * **Registro de Receita**: O registro formal da receita (`RegistroDeReceitaOrcamentaria`) e os respectivos valores monetários brutos, líquidos e de dedução (`ValorAtreladoNaReceita`).
@@ -42,7 +42,7 @@ Modela o domínio da **Receita Orçamentária** (`ReceitaOrcamentaria`) e suas c
 
 * **Classificações:** As estruturas de classificação contábil e orçamentária por meio do relator `ClassificacaoDoRegistroDeReceitaOrcamentaria`, integrando `NaturezaDaReceita`, `FonteDaReceita` e `ContaContabil`.
 
-#### [base-despesas](https://dados.es.gov.br/dataset/portal-da-transparencia-despesas-execucao-orcamentaria-e-financeira): 
+#### [despesas](https://dados.es.gov.br/dataset/portal-da-transparencia-despesas-execucao-orcamentaria-e-financeira): 
 Modela o domínio da **Despesa Orçamentária** (`DespesaOrcamentaria`) no escopo de execução, classificação e vigência de uma despesa. A ontologia contempla:
 
 * **Estágios da Execução:** Partição disjunta e completa dos estágios legais de execução da despesa (`DespesaDeEmpenho`, `DespesaDeLiquidacao` e `DespesaDePagamento`), além da distinção temporal entre despesas pagas no exercício vigente (`DespesaDeExercicioVigente`) e inscrições em Restos a Pagar (`DespesaDeExercicioAnterior`), modeladas via eventos de transição (`TerminoDoExercicioVigenteDaDespesa` e `CriacaoDeDespesaNaoPaga`).
