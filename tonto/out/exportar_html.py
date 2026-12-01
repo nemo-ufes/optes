@@ -115,6 +115,8 @@ def gerar_documentacao_html(
         cmd = ["pylode", str(ttl_temporario), "-o", str(arquivo_html_saida)]
         subprocess.run(cmd, check=True, text=True)
 
+        if ttl_temporario.exists():
+            ttl_temporario.unlink()
 
     except subprocess.CalledProcessError as e:
         print(f"Erro ao gerar documentação pyLODE para {optes_ttl.name}: {e}")
