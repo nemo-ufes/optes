@@ -1,4 +1,4 @@
-# Written by `tonto gufo` from the tonto ontology optes, packages despesas, nucleo, receitas.
+# Written by `tonto gufo` from the tonto ontology optes, packages contratos, despesas, nucleo, receitas.
 # Change the model and export it again, rather than this file.
 
 @prefix owl: <http://www.w3.org/2002/07/owl#> .

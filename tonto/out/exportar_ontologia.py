@@ -151,10 +151,21 @@ def exportarDespesas():
                         view_file="../src/bases/despesas/views/versoes_da_view/despesas-classificadores.tontoview"
             )
 
+def exportarOptes():
+    exportar_diagramas_com_tonto_view(
+                input_path="../src/optes.tonto",
+                output_dir=_PREFIX_OUTPUT_DIR,
+                output_name="optes",
+                view_file="../src/views/optes.tontoview"
+        )
+
 def exportarDiagramas():
     exportarNucleo()
     exportarReceitas()
     exportarDespesas()
+    exportarOptes()
+
+
 
 def _escapar_turtle_string(texto: str) -> str:
     """Escapa aspas e quebras de linha para literais Turtle seguros."""
@@ -391,7 +402,7 @@ def gerar_dicionarios():
 
 # Exemplo de uso:
 if __name__ == "__main__":
-    #exportarDiagramas()
+    exportarDiagramas()
     exportar_ontologia_operacional()
-    #gerar_dicionarios()
+    gerar_dicionarios()
     
