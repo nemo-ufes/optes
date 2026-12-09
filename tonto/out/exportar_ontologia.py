@@ -242,14 +242,14 @@ def exportar_ontologia_operacional(
                         count=1,
                     )
 
-                # Adiciona dcterms:creator antes do ponto final do bloco
-                if authors:
-                    autores_formatados = ", ".join(f'"{autor}"' for autor in authors)
-                    bloco = re.sub(
-                        r"\s*\.\s*$",
-                        f" ;\n    dcterms:creator {autores_formatados} .\n",
-                        bloco,
-                    )
+                # # Adiciona dcterms:creator antes do ponto final do bloco
+                # if authors:
+                #     autores_formatados = ", ".join(f'"{autor}"' for autor in authors)
+                #     bloco = re.sub(
+                #         r"\s*\.\s*$",
+                #         f" ;\n    dcterms:creator {autores_formatados} .\n",
+                #         bloco,
+                #     )
 
                 return bloco
 

@@ -10,3 +10,4 @@ node_modules
 .cursorignore
 .mcp.json
 _temp_optes.ttl
+*:Zone.Identifier
