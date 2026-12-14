@@ -1,5 +1,8 @@
 # Relatório de Análise Estrutural de Dados - CKAN
 
+**Data da consulta aos dados:** 14/12/2026 às 17:55:31
+
+
 Este documento apresenta um resumo consolidado das bases de dados, evolução dos períodos,
 variações de colunas e mapeamento de arquivos obtidos do portal de transparência.
 
@@ -117,35 +120,9 @@ Acao, AgenciaOrigem, Ano, AnoLicitacao, BancoOrigem, CargoFuncao, CategoriaEcono
 
 ---
 
-##  Grupo Principal: `Despesas-_Semestre`
-
-### 🔹 Período: 2024
-- **Quantidade Total de Colunas:** `62`
-- *Colunas removidas (estavam no anterior, mas não agora):* Nenhuma
-- *Colunas alteradas/adicionadas (estão agora, mas não no anterior):* Nenhuma
-- *Colunas mantidas (estavam no anterior e continuam agora):* N/A (Primeiro período)
-
-**Arquivos/Recursos Vinculados:**
-
-  - 📄 `Despesas-2024_1Semestre.csv` *(ID: `99de03cc-6bf8-489d-81a4-4bd5e7351975`)*
-
-  - 📄 `Despesas-2024_2Semestre.csv` *(ID: `5d2b16c5-fb9e-48da-b9f4-76de88951227`)*
-
-
-<details>
-<summary><b>Ver lista completa de colunas neste período (62 colunas)</b></summary>
-
-
-```text
-Acao, Ano, AnoLicitacao, CargoFuncao, CategoriaEconomica, CodigoAcao, CodigoCategoriaEconomica, CodigoConvenioConcedido, CodigoConvenioRecebido, CodigoDetalhamentoFonte, CodigoElementoDespesa, CodigoFonte, CodigoFuncao, CodigoFuncionalProgramatica, CodigoGestaoEmitente, CodigoGrupoDespesa, CodigoModalidade, CodigoOrgao, CodigoPlanoOrcamentario, CodigoProcesso, CodigoPrograma, CodigoSubFuncao, CodigoSubelementoDespesa, CodigoSubtitulo, CodigoUnidadeGestora, CpfCnpjNis, CredorRetencao, Data, DescricaoElementoDespesa, DetalhamentoFonte, Documento, DocumentoEmpenho, ElementoDespesa, Embasamento, Favorecido, Fonte, Funcao, GrupoDespesa, HistoricoDocumento, Id, IdFavorecido, Modalidade, NomeCredorRetencao, NomeTipoRetencao, NumeroLicitacao, NumeroProcesso, Orgao, PlanoOrcamentario, Processo, ProcessoAssunto, Programa, SubFuncao, SubelementoDespesa, Subtitulo, TipoFavorecido, TipoLicitacao, TipoRetencao, UnidadeGestora, ValorEmpenho, ValorLiquidado, ValorPago, ValorRap
-```
-</details>
-
----
-
 ##  Grupo Principal: `RestosAPagar-`
 
-### 🔹 Período: 2008 até 2024
+### 🔹 Período: 2008 até 2012
 - **Quantidade Total de Colunas:** `13`
 - *Colunas removidas (estavam no anterior, mas não agora):* Nenhuma
 - *Colunas alteradas/adicionadas (estão agora, mas não no anterior):* Nenhuma
@@ -162,6 +139,27 @@ Acao, Ano, AnoLicitacao, CargoFuncao, CategoriaEconomica, CodigoAcao, CodigoCate
   - 📄 `RestosAPagar-2011.csv` *(ID: `f03c88c0-12fc-4cc1-8867-adc3b47f4bf1`)*
 
   - 📄 `RestosAPagar-2012.csv` *(ID: `2dd67530-0f73-4301-989a-e179e43bfba7`)*
+
+
+<details>
+<summary><b>Ver lista completa de colunas neste período (13 colunas)</b></summary>
+
+
+```text
+Ano, CodigoElemento, CodigoPoder, CodigoUnidadeGestora, CpfCnpjNis, Elemento, Favorecido, Id, Poder, UnidadeGestora, ValorNaoProcessado, ValorNaoProcessadoLiquidado, ValorProcessado
+```
+</details>
+
+---
+### 🔹 Período: 2013 até 2025
+- **Quantidade Total de Colunas:** `15`
+- *Colunas removidas (estavam no anterior, mas não agora):* Nenhuma
+	- *Colunas alteradas/adicionadas (estão agora, mas não no anterior):* 2
+	`CodigoDetalhamentoFonte`, `DetalhamentoFonte`
+	- *Colunas mantidas (estavam no anterior e continuam agora):* 13
+	`Ano`, `CodigoElemento`, `CodigoPoder`, `CodigoUnidadeGestora`, `CpfCnpjNis`, `Elemento`, `Favorecido`, `Id`, `Poder`, `UnidadeGestora`, `ValorNaoProcessado`, `ValorNaoProcessadoLiquidado`, `ValorProcessado`
+
+**Arquivos/Recursos Vinculados:**
 
   - 📄 `RestosAPagar-2013.csv` *(ID: `b6e0349d-cc05-4272-b94d-9de9b5434ef7`)*
 
@@ -187,13 +185,15 @@ Acao, Ano, AnoLicitacao, CargoFuncao, CategoriaEconomica, CodigoAcao, CodigoCate
 
   - 📄 `RestosAPagar-2024.csv` *(ID: `7a9d2ca0-73ff-49da-9429-11548b6d8e0c`)*
 
+  - 📄 `RestosAPagar-2025.csv` *(ID: `1e7d003b-a496-4104-ade7-398ec379c1d7`)*
+
 
 <details>
-<summary><b>Ver lista completa de colunas neste período (13 colunas)</b></summary>
+<summary><b>Ver lista completa de colunas neste período (15 colunas)</b></summary>
 
 
 ```text
-Ano, CodigoElemento, CodigoPoder, CodigoUnidadeGestora, CpfCnpjNis, Elemento, Favorecido, Id, Poder, UnidadeGestora, ValorNaoProcessado, ValorNaoProcessadoLiquidado, ValorProcessado
+Ano, CodigoDetalhamentoFonte, CodigoElemento, CodigoPoder, CodigoUnidadeGestora, CpfCnpjNis, DetalhamentoFonte, Elemento, Favorecido, Id, Poder, UnidadeGestora, ValorNaoProcessado, ValorNaoProcessadoLiquidado, ValorProcessado
 ```
 </details>
 
@@ -249,7 +249,7 @@ Acao, Ano, CategoriaEconomica, CodigoAcao, CodigoCategoriaEconomica, CodigoEleme
 
 ##  Grupo Principal: `OrcamentosExecucoes-`
 
-### 🔹 Período: 2009 até 2026
+### 🔹 Período: 2009 até 2013
 - **Quantidade Total de Colunas:** `11`
 - *Colunas removidas (estavam no anterior, mas não agora):* Nenhuma
 - *Colunas alteradas/adicionadas (estão agora, mas não no anterior):* Nenhuma
@@ -267,32 +267,6 @@ Acao, Ano, CategoriaEconomica, CodigoAcao, CodigoCategoriaEconomica, CodigoEleme
 
   - 📄 `OrcamentosExecucoes-2013.csv` *(ID: `30e5574c-29ce-439a-ae83-8e7f43488739`)*
 
-  - 📄 `OrcamentosExecucoes-2014.csv` *(ID: `97ded727-29c6-499f-8da7-4f458ff64fd5`)*
-
-  - 📄 `OrcamentosExecucoes-2015.csv` *(ID: `0f6249df-6df3-4c48-9546-edcf52495812`)*
-
-  - 📄 `OrcamentosExecucoes-2016.csv` *(ID: `2f8e7519-e744-49b8-811f-91a8eb56017d`)*
-
-  - 📄 `OrcamentosExecucoes-2017.csv` *(ID: `1d8ef0c7-0d86-4724-a435-317f2f97e290`)*
-
-  - 📄 `OrcamentosExecucoes-2018.csv` *(ID: `508996c9-d7c7-4e3b-b1d6-57fe4cd5a27a`)*
-
-  - 📄 `OrcamentosExecucoes-2019.csv` *(ID: `e56255b8-0a0f-4fa5-933b-0a20f3620572`)*
-
-  - 📄 `OrcamentosExecucoes-2020.csv` *(ID: `f1928bac-a0b3-45ca-9fcc-65cb47f01577`)*
-
-  - 📄 `OrcamentosExecucoes-2021.csv` *(ID: `6c0f83eb-da23-498c-9b51-ced911093159`)*
-
-  - 📄 `OrcamentosExecucoes-2022.csv` *(ID: `9bd7cd97-e1dc-4a88-bf75-b7d751b8f9a4`)*
-
-  - 📄 `OrcamentosExecucoes-2023.csv` *(ID: `00827698-d8da-40eb-8798-5fb3916e0f28`)*
-
-  - 📄 `OrcamentosExecucoes-2024.csv` *(ID: `3b39753a-1b99-459b-9955-56b7449f810b`)*
-
-  - 📄 `OrcamentosExecucoes-2025.csv` *(ID: `538b6477-dbc6-4183-9b73-adcc18867369`)*
-
-  - 📄 `OrcamentosExecucoes-2026.csv` *(ID: `240f70ca-c810-442b-bade-bb0ea3280880`)*
-
 
 <details>
 <summary><b>Ver lista completa de colunas neste período (11 colunas)</b></summary>
@@ -300,30 +274,6 @@ Acao, Ano, CategoriaEconomica, CodigoAcao, CodigoCategoriaEconomica, CodigoEleme
 
 ```text
 CodigoUnidadeGestora, Data, Id, SiglaUnidadeGestora, UnidadeGestora, ValorEmpenho, ValorLiquidado, ValorOrcado, ValorOrcadoInicial, ValorPago, ValorRap
-```
-</details>
-
----
-
-##  Grupo Principal: `OrcamentosDespesaAssembleia-`
-
-### 🔹 Período: 2021
-- **Quantidade Total de Colunas:** `41`
-- *Colunas removidas (estavam no anterior, mas não agora):* Nenhuma
-- *Colunas alteradas/adicionadas (estão agora, mas não no anterior):* Nenhuma
-- *Colunas mantidas (estavam no anterior e continuam agora):* N/A (Primeiro período)
-
-**Arquivos/Recursos Vinculados:**
-
-  - 📄 `OrcamentosDespesaAssembleia-2021.csv` *(ID: `dfe19849-50b5-482a-b766-2b1f0cb06a91`)*
-
-
-<details>
-<summary><b>Ver lista completa de colunas neste período (41 colunas)</b></summary>
-
-
-```text
-Acao, Ano, CategoriaEconomica, CodigoAcao, CodigoCategoriaEconomica, CodigoElementoDespesa, CodigoFonte, CodigoFuncao, CodigoGrupoDespesa, CodigoModalidade, CodigoPlanoOrcamentario, CodigoPrograma, CodigoSubFuncao, CodigoSubelementoDespesa, CodigoUnidadeGestora, CpfCnpjNis, DespesaEmpenhada, DespesaLiquidada, DespesaPaga, DotacaoAtualizada, DotacaoInicial, ElementoDespesa, Esfera, Favorecido, Fonte, Funcao, GrupoDespesa, Id, Microregiao, Modalidade, Municipio, NomeEsfera, NomeMicroregiao, NomeMunicipio, NomeUnidadeOrcamentaria, PlanoOrcamentario, Programa, SubFuncao, SubelementoDespesa, UnidadeGestora, UnidadeOrcamentaria
 ```
 </details>
 

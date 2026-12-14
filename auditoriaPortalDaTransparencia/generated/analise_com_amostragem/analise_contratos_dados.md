@@ -1,6 +1,9 @@
 # Relatório de Análise Estrutural e Qualidade de Dados - CKAN
 
-Este documento apresenta um resumo consolidado das bases de dados por período, evolução das colunas, métricas de qualidade e estatísticas numéricas consolidadas com marcação de alertas (Caso 1: Nulos/Zeros > 50 e Caso 2: Distintos > 50). Foram utilizados apenas `50000 registros por recurso`
+**Data da consulta aos dados:** 14/12/2026 às 17:58:45
+
+
+Este documento apresenta um resumo consolidado das bases de dados por período, evolução das colunas, métricas de qualidade e estatísticas numéricas consolidadas com marcação de alertas (Caso 1: Nulos/Zeros > 50 e Caso 2: Distintos > 50). Foram utilizados apenas `10000 registros por recurso`
 
 ---
 
@@ -15,59 +18,59 @@ Este documento apresenta um resumo consolidado das bases de dados por período, 
 
 **Análise de Qualidade das Colunas (Consolidada por Período):**
 
-  1. `CnpjFormatado` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **72** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 18, Tam Máx: 18, Tam Média: 18.0, DesvPad Tam: 0.0]
+  1. `CnpjFormatado` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **71** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 18, Tam Máx: 18, Tam Média: 18.0, DesvPad Tam: 0.0]
 
-  2. `CnpjFornecedor` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **72** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 7950754729.0, Máx: 92264472000170.0, Média: 21096004552040.92, Mediana: 18269239000127.0, DesvPad: 12848830588141.9]
+  2. `CnpjFornecedor` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **71** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 7950754729.0, Máx: 92264472000170.0, Média: 21001059990878.27, Mediana: 18269239000127.0, DesvPad: 12821550105726.92]
 
   3. `DataCelebracao` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **1** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 19, Tam Máx: 19, Tam Média: 19.0, DesvPad Tam: 0.0]
 
-  4. `DataFimVigencia` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **50** | 📝 **Estatísticas (Texto):** [Tam Mín: 19, Tam Máx: 19, Tam Média: 19.0, DesvPad Tam: 0.0]
+  4. `DataFimVigencia` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **49** | 📝 **Estatísticas (Texto):** [Tam Mín: 19, Tam Máx: 19, Tam Média: 19.0, DesvPad Tam: 0.0]
 
   5. `DataInicioVigencia` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **48** | 📝 **Estatísticas (Texto):** [Tam Mín: 19, Tam Máx: 19, Tam Média: 19.0, DesvPad Tam: 0.0]
 
-  6. `Fornecedor` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **72** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 12, Tam Máx: 70, Tam Média: 45.82, DesvPad Tam: 12.02]
+  6. `Fornecedor` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **71** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 12, Tam Máx: 70, Tam Média: 45.82, DesvPad Tam: 12.05]
 
-  7. `Id` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **180** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 68.0, Máx: 39872.0, Média: 23423.44, Mediana: 26472.0, DesvPad: 9012.66]
+  7. `Id` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **179** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 1871.0, Máx: 81170.0, Média: 66296.39, Mediana: 73169.0, DesvPad: 17481.48]
 
-  8. `IdOrgao` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **16** 🟢 [Enum] | 📊 **Estatísticas (Numérica):** [Mín: 25.0, Máx: 187.0, Média: 134.86, Mediana: 162.0, DesvPad: 45.42]
+  8. `IdOrgao` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **16** 🟢 [Enum] | 📊 **Estatísticas (Numérica):** [Mín: 25.0, Máx: 187.0, Média: 134.73, Mediana: 162.0, DesvPad: 45.51]
 
-  9. `ModalidadeProcesso` ➔ Nulos: **11.11%** (20 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **3** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 15, Tam Máx: 21, Tam Média: 17.1, DesvPad Tam: 0.73]
+  9. `ModalidadeProcesso` ➔ Nulos: **11.17%** (20 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **3** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 15, Tam Máx: 21, Tam Média: 17.08, DesvPad Tam: 0.67]
 
-  10. `NomeOrgao` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **16** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 27, Tam Máx: 71, Tam Média: 39.16, DesvPad Tam: 12.32]
+  10. `NomeOrgao` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **16** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 27, Tam Máx: 71, Tam Média: 39.17, DesvPad Tam: 12.35]
 
-  11. `NumeroDocumento` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **180** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 23, Tam Máx: 39, Tam Média: 34.2, DesvPad Tam: 3.55]
+  11. `NumeroDocumento` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **179** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 23, Tam Máx: 39, Tam Média: 34.21, DesvPad Tam: 3.56]
 
-  12. `NumeroEdital` ➔ Nulos: **87.78%** (158 nulos) | Zeros: **0.56%** (1 zeros) | Distintos: **21** ⚠️ [Caso 1: >50 Nulos/Zeros] | 📝 **Estatísticas (Texto):** [Tam Mín: 1, Tam Máx: 15, Tam Média: 8.91, DesvPad Tam: 2.27]
+  12. `NumeroEdital` ➔ Nulos: **87.71%** (157 nulos) | Zeros: **0.56%** (1 zeros) | Distintos: **21** ⚠️ [Caso 1: >50 Nulos/Zeros] | 📝 **Estatísticas (Texto):** [Tam Mín: 1, Tam Máx: 15, Tam Média: 8.91, DesvPad Tam: 2.27]
 
-  13. `NumeroProcesso` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **80** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 8, Tam Máx: 10, Tam Média: 9.32, DesvPad Tam: 0.95]
+  13. `NumeroProcesso` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **79** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 8, Tam Máx: 10, Tam Média: 9.32, DesvPad Tam: 0.95]
 
-  14. `Objeto` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **124** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 3, Tam Máx: 977, Tam Média: 76.46, DesvPad Tam: 88.42]
+  14. `Objeto` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **123** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 3, Tam Máx: 405, Tam Média: 71.42, DesvPad Tam: 57.5]
 
   15. `Situacao` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **2** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 9, Tam Máx: 9, Tam Média: 9.0, DesvPad Tam: 0.0]
 
-  16. `TipoAquisicao` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **11** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 14, Tam Máx: 56, Tam Média: 16.87, DesvPad Tam: 5.12]
+  16. `TipoAquisicao` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **11** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 14, Tam Máx: 56, Tam Média: 16.75, DesvPad Tam: 4.88]
 
-  17. `TipoDocumento` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **4** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 8, Tam Máx: 28, Tam Média: 23.59, DesvPad Tam: 6.38]
+  17. `TipoDocumento` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **4** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 8, Tam Máx: 28, Tam Média: 23.6, DesvPad Tam: 6.39]
 
-  18. `ValorFinal` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **99** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 54.0, Máx: 14751756.36, Média: 100510.41, Mediana: 518.635, DesvPad: 1097261.56]
+  18. `ValorFinal` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **98** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 54.0, Máx: 14751756.36, Média: 101061.9, Mediana: 514.12, DesvPad: 1100297.39]
 
-  19. `ValorInicial` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **99** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 54.0, Máx: 14751756.36, Média: 100510.41, Mediana: 518.635, DesvPad: 1097261.56]
+  19. `ValorInicial` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **98** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 54.0, Máx: 14751756.36, Média: 101061.9, Mediana: 514.12, DesvPad: 1100297.39]
 
-  20. `eRegistroPreco` ➔ Nulos: **16.67%** (30 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **2** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 1, Tam Máx: 1, Tam Média: 1.0, DesvPad Tam: 0.0]
+  20. `eRegistroPreco` ➔ Nulos: **16.76%** (30 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **2** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 1, Tam Máx: 1, Tam Média: 1.0, DesvPad Tam: 0.0]
 
-  21. `idOrigem` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **180** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 6993.0, Máx: 181603.0, Média: 123801.14, Mediana: 137574.5, DesvPad: 32212.05]
+  21. `idOrigem` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **179** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 6993.0, Máx: 181603.0, Média: 123607.35, Mediana: 137574.0, DesvPad: 32197.09]
 
-  22. `justificativaProcForaSiga` ➔ Nulos: **97.78%** (176 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **4** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] | 📝 **Estatísticas (Texto):** [Tam Mín: 2, Tam Máx: 140, Tam Média: 76.5, DesvPad Tam: 50.23]
+  22. `justificativaProcForaSiga` ➔ Nulos: **97.77%** (175 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **4** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] | 📝 **Estatísticas (Texto):** [Tam Mín: 2, Tam Máx: 140, Tam Média: 76.5, DesvPad Tam: 50.23]
 
-  23. `numProcUtilizacao` ➔ Nulos: **20.56%** (37 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **138** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 8, Tam Máx: 10, Tam Média: 9.66, DesvPad Tam: 0.75]
+  23. `numProcUtilizacao` ➔ Nulos: **20.67%** (37 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **137** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 8, Tam Máx: 10, Tam Média: 9.66, DesvPad Tam: 0.75]
 
-  24. `orgaoOrigemProcesso` ➔ Nulos: **98.33%** (177 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **2** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] | 📝 **Estatísticas (Texto):** [Tam Mín: 6, Tam Máx: 8, Tam Média: 6.67, DesvPad Tam: 0.94]
+  24. `orgaoOrigemProcesso` ➔ Nulos: **98.32%** (176 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **2** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] | 📝 **Estatísticas (Texto):** [Tam Mín: 6, Tam Máx: 8, Tam Média: 6.67, DesvPad Tam: 0.94]
 
   25. `origem` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **1** 🟢 [Enum] | 📊 **Estatísticas (Numérica):** [Mín: 1.0, Máx: 1.0, Média: 1.0, Mediana: 1.0, DesvPad: 0.0]
 
-  26. `origemContrato` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **100.0%** (180 zeros) | Distintos: **1** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] | 📊 **Estatísticas (Numérica):** [Mín: 0.0, Máx: 0.0, Média: 0.0, Mediana: 0.0, DesvPad: 0.0]
+  26. `origemContrato` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **100.0%** (179 zeros) | Distintos: **1** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] | 📊 **Estatísticas (Numérica):** [Mín: 0.0, Máx: 0.0, Média: 0.0, Mediana: 0.0, DesvPad: 0.0]
 
-  27. `procRealizadoSiga` ➔ Nulos: **16.67%** (30 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **2** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 1, Tam Máx: 1, Tam Média: 1.0, DesvPad Tam: 0.0]
+  27. `procRealizadoSiga` ➔ Nulos: **16.76%** (30 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **2** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 1, Tam Máx: 1, Tam Média: 1.0, DesvPad Tam: 0.0]
 
 
 > **⚠️ Aviso: Colunas com exatamente as mesmas estatísticas de dados (possíveis colunas duplicadas com nomes diferentes):**
@@ -185,63 +188,64 @@ Este documento apresenta um resumo consolidado das bases de dados por período, 
   - 📄 **`Contratos-2026.csv`** *(ID: `7b39e272-5914-4a8a-a7d6-30b174fce210`)*
   - 📄 **`Contratos-2027.csv`** *(ID: `d71c0ab8-8ef4-4fe5-bdaf-9dfcd44c0e86`)*
   - 📄 **`Contratos-2028.csv`** *(ID: `ff1b6e80-9feb-4623-a7e3-758174ecb988`)*
+  - 📄 **`Contratos-2029.csv`** *(ID: `15f0b6d9-e2d6-4ef0-b085-8f69442fd542`)*
   - 📄 **`Contratos-2032.csv`** *(ID: `6fe0aaeb-424d-4f23-bb63-77459f2f030d`)*
 
 **Análise de Qualidade das Colunas (Consolidada por Período):**
 
-  1. `CnpjFormatado` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **7737** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 14, Tam Máx: 18, Tam Média: 18.0, DesvPad Tam: 0.01]
+  1. `CnpjFormatado` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **7899** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 14, Tam Máx: 18, Tam Média: 18.0, DesvPad Tam: 0.01]
 
-  2. `CnpjFornecedor` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **9669** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 3, Tam Máx: 14, Tam Média: 13.74, DesvPad Tam: 0.69]
+  2. `CnpjFornecedor` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **9970** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 3, Tam Máx: 14, Tam Média: 13.73, DesvPad Tam: 0.73]
 
-  3. `DataCelebracao` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **3526** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 19, Tam Máx: 19, Tam Média: 19.0, DesvPad Tam: 0.0]
+  3. `DataCelebracao` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **3563** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 19, Tam Máx: 19, Tam Média: 19.0, DesvPad Tam: 0.0]
 
-  4. `DataFimVigencia` ➔ Nulos: **38.46%** (28997 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **5760** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 19, Tam Máx: 19, Tam Média: 19.0, DesvPad Tam: 0.0]
+  4. `DataFimVigencia` ➔ Nulos: **37.05%** (27383 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **5881** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 19, Tam Máx: 19, Tam Média: 19.0, DesvPad Tam: 0.0]
 
-  5. `DataInicioVigencia` ➔ Nulos: **38.23%** (28822 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **4032** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 19, Tam Máx: 19, Tam Média: 19.0, DesvPad Tam: 0.0]
+  5. `DataInicioVigencia` ➔ Nulos: **36.84%** (27230 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **4073** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 19, Tam Máx: 19, Tam Média: 19.0, DesvPad Tam: 0.0]
 
-  6. `Fornecedor` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **7948** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 4, Tam Máx: 142, Tam Média: 38.69, DesvPad Tam: 13.89]
+  6. `Fornecedor` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **8106** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 4, Tam Máx: 142, Tam Média: 38.56, DesvPad Tam: 13.95]
 
-  7. `Id` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **75391** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 1.0, Máx: 79871.0, Média: 41847.45, Mediana: 42176.5, DesvPad: 22242.67]
+  7. `Id` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **66653** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 5.0, Máx: 81764.0, Média: 38364.68, Mediana: 36667.0, DesvPad: 19083.55]
 
-  8. `IdOrgao` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **197** 🟢 [Enum] ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 10.0, Máx: 1413.0, Média: 107.27, Mediana: 67.0, DesvPad: 135.04]
+  8. `IdOrgao` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **197** 🟢 [Enum] ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 10.0, Máx: 1413.0, Média: 106.24, Mediana: 67.0, DesvPad: 132.56]
 
-  9. `ModalidadeProcesso` ➔ Nulos: **7.49%** (5644 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **19** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] | 📝 **Estatísticas (Texto):** [Tam Mín: 7, Tam Máx: 39, Tam Média: 18.12, DesvPad Tam: 2.95]
+  9. `ModalidadeProcesso` ➔ Nulos: **7.64%** (5644 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **18** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] | 📝 **Estatísticas (Texto):** [Tam Mín: 7, Tam Máx: 39, Tam Média: 18.21, DesvPad Tam: 3.08]
 
-  10. `NomeOrgao` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **103** 🟢 [Enum] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 18, Tam Máx: 98, Tam Média: 40.15, DesvPad Tam: 15.15]
+  10. `NomeOrgao` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **103** 🟢 [Enum] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 18, Tam Máx: 98, Tam Média: 40.11, DesvPad Tam: 15.06]
 
-  11. `NumeroDocumento` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **71238** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 10, Tam Máx: 69, Tam Média: 41.97, DesvPad Tam: 17.66]
+  11. `NumeroDocumento` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **69995** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 10, Tam Máx: 69, Tam Média: 41.4, DesvPad Tam: 17.58]
 
-  12. `NumeroEdital` ➔ Nulos: **51.73%** (39000 nulos) | Zeros: **0.01%** (11 zeros) | Distintos: **6448** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 1, Tam Máx: 30, Tam Média: 8.65, DesvPad Tam: 1.6]
+  12. `NumeroEdital` ➔ Nulos: **53.12%** (39262 nulos) | Zeros: **0.01%** (11 zeros) | Distintos: **6491** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 1, Tam Máx: 30, Tam Média: 8.67, DesvPad Tam: 1.63]
 
-  13. `NumeroProcesso` ➔ Nulos: **0.86%** (650 nulos) | Zeros: **0.0%** (2 zeros) | Distintos: **28533** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 1, Tam Máx: 31, Tam Média: 9.6, DesvPad Tam: 1.41]
+  13. `NumeroProcesso` ➔ Nulos: **0.88%** (650 nulos) | Zeros: **0.0%** (2 zeros) | Distintos: **28797** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 1, Tam Máx: 31, Tam Média: 9.59, DesvPad Tam: 1.41]
 
-  14. `Objeto` ➔ Nulos: **0.21%** (161 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **40015** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 1, Tam Máx: 4139, Tam Média: 107.65, DesvPad Tam: 137.32]
+  14. `Objeto` ➔ Nulos: **0.21%** (153 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **40199** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 1, Tam Máx: 4139, Tam Média: 108.21, DesvPad Tam: 138.13]
 
-  15. `Situacao` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **14** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 5, Tam Máx: 44, Tam Média: 21.69, DesvPad Tam: 11.98]
+  15. `Situacao` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **14** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 5, Tam Máx: 44, Tam Média: 21.48, DesvPad Tam: 12.0]
 
-  16. `TipoAquisicao` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **24** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 5, Tam Máx: 82, Tam Média: 13.53, DesvPad Tam: 8.86]
+  16. `TipoAquisicao` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **24** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 5, Tam Máx: 82, Tam Média: 13.65, DesvPad Tam: 8.91]
 
-  17. `TipoDocumento` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **16** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 7, Tam Máx: 43, Tam Média: 25.05, DesvPad Tam: 13.87]
+  17. `TipoDocumento` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **15** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 7, Tam Máx: 43, Tam Média: 24.65, DesvPad Tam: 13.77]
 
-  18. `ValorFinal` ➔ Nulos: **0.05%** (38 nulos) | Zeros: **0.03%** (21 zeros) | Distintos: **43533** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 0.0, Máx: 2015602082.88, Média: 462290.75, Mediana: 5831.0, DesvPad: 9918683.62]
+  18. `ValorFinal` ➔ Nulos: **0.04%** (30 nulos) | Zeros: **0.03%** (21 zeros) | Distintos: **42552** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 0.0, Máx: 2015602082.88, Média: 468931.2, Mediana: 5609.27, DesvPad: 10038361.1]
 
-  19. `ValorInicial` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.08%** (59 zeros) | Distintos: **43355** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 0.0, Máx: 2472718950.16, Média: 415556.72, Mediana: 5805.75, DesvPad: 10736413.98]
+  19. `ValorInicial` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.07%** (51 zeros) | Distintos: **42393** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 0.0, Máx: 2472718950.16, Média: 420025.2, Mediana: 5600.0, DesvPad: 10848200.43]
 
-  20. `eRegistroPreco` ➔ Nulos: **12.14%** (9150 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **2** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] | 📝 **Estatísticas (Texto):** [Tam Mín: 1, Tam Máx: 1, Tam Média: 1.0, DesvPad Tam: 0.0]
+  20. `eRegistroPreco` ➔ Nulos: **12.38%** (9150 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **2** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] | 📝 **Estatísticas (Texto):** [Tam Mín: 1, Tam Máx: 1, Tam Média: 1.0, DesvPad Tam: 0.0]
 
-  21. `idOrigem` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **74467** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 2.0, Máx: 182403.0, Média: 68173.33, Mediana: 40356.5, DesvPad: 54532.74]
+  21. `idOrigem` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **72932** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 2.0, Máx: 182403.0, Média: 69669.89, Mediana: 42872.5, DesvPad: 54279.27]
 
-  22. `justificativaProcForaSiga` ➔ Nulos: **96.79%** (72974 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **864** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 1, Tam Máx: 249, Tam Média: 77.01, DesvPad Tam: 62.52]
+  22. `justificativaProcForaSiga` ➔ Nulos: **96.73%** (71498 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **864** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 1, Tam Máx: 249, Tam Média: 77.01, DesvPad Tam: 62.52]
 
-  23. `numProcUtilizacao` ➔ Nulos: **37.82%** (28514 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **14049** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 3, Tam Máx: 31, Tam Média: 9.7, DesvPad Tam: 0.76]
+  23. `numProcUtilizacao` ➔ Nulos: **38.77%** (28657 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **13948** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 3, Tam Máx: 31, Tam Média: 9.69, DesvPad Tam: 0.77]
 
-  24. `orgaoOrigemProcesso` ➔ Nulos: **65.02%** (49023 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **614** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 2, Tam Máx: 156, Tam Média: 13.47, DesvPad Tam: 19.25]
+  24. `orgaoOrigemProcesso` ➔ Nulos: **66.52%** (49166 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **606** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 2, Tam Máx: 156, Tam Média: 13.61, DesvPad Tam: 19.32]
 
-  25. `origem` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **4** 🟢 [Enum] | 📊 **Estatísticas (Numérica):** [Mín: 1.0, Máx: 2.0, Média: 1.53, Mediana: 2.0, DesvPad: 0.5]
+  25. `origem` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **4** 🟢 [Enum] | 📊 **Estatísticas (Numérica):** [Mín: 1.0, Máx: 2.0, Média: 1.52, Mediana: 2.0, DesvPad: 0.5]
 
-  26. `origemContrato` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **46.99%** (35423 zeros) | Distintos: **12** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] | 📊 **Estatísticas (Numérica):** [Mín: 0.0, Máx: 5.0, Média: 1.37, Mediana: 1.0, DesvPad: 1.4]
+  26. `origemContrato` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **47.92%** (35422 zeros) | Distintos: **12** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] | 📊 **Estatísticas (Numérica):** [Mín: 0.0, Máx: 5.0, Média: 1.34, Mediana: 1.0, DesvPad: 1.39]
 
-  27. `procRealizadoSiga` ➔ Nulos: **18.44%** (13904 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **2** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] | 📝 **Estatísticas (Texto):** [Tam Mín: 1, Tam Máx: 1, Tam Média: 1.0, DesvPad Tam: 0.0]
+  27. `procRealizadoSiga` ➔ Nulos: **18.71%** (13831 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **2** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] | 📝 **Estatísticas (Texto):** [Tam Mín: 1, Tam Máx: 1, Tam Média: 1.0, DesvPad Tam: 0.0]
 
 ---
 
@@ -257,53 +261,53 @@ Este documento apresenta um resumo consolidado das bases de dados por período, 
 
 **Análise de Qualidade das Colunas (Consolidada por Período):**
 
-  1. `Id` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **194** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 352.0, Máx: 45715.0, Média: 27556.82, Mediana: 32092.5, DesvPad: 10360.91]
+  1. `Id` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **193** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 178.0, Máx: 166495.0, Média: 48299.26, Mediana: 28904.0, DesvPad: 50219.18]
 
-  2. `NumeroDocumento` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **181** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 19, Tam Máx: 39, Tam Média: 33.62, DesvPad Tam: 4.24]
+  2. `NumeroDocumento` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **180** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 19, Tam Máx: 39, Tam Média: 33.63, DesvPad Tam: 4.25]
 
-  3. `NumeroEmpenho` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **191** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 3, Tam Máx: 11, Tam Média: 9.64, DesvPad Tam: 2.51]
+  3. `NumeroEmpenho` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **190** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 3, Tam Máx: 11, Tam Média: 9.63, DesvPad Tam: 2.51]
 
-  4. `NumeroProcesso` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **81** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 8, Tam Máx: 10, Tam Média: 9.3, DesvPad Tam: 0.95]
+  4. `NumeroProcesso` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **80** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 8, Tam Máx: 10, Tam Média: 9.3, DesvPad Tam: 0.96]
 
-  5. `TipoDocumento` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **5** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 7, Tam Máx: 28, Tam Média: 22.77, DesvPad Tam: 7.16]
+  5. `TipoDocumento` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **5** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 7, Tam Máx: 28, Tam Média: 22.78, DesvPad Tam: 7.18]
 
-  6. `TipoEmpenho` ➔ Nulos: **0.52%** (1 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **3** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 6, Tam Máx: 10, Tam Média: 8.88, DesvPad Tam: 0.92]
+  6. `TipoEmpenho` ➔ Nulos: **0.52%** (1 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **3** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 6, Tam Máx: 10, Tam Média: 8.88, DesvPad Tam: 0.93]
 
-  7. `cnpjFornecedor` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **73** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 7950754729.0, Máx: 92264472000170.0, Média: 20434460126627.52, Mediana: 18269239000127.0, DesvPad: 12858719944183.33]
+  7. `cnpjFornecedor` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **72** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 7950754729.0, Máx: 92264472000170.0, Média: 20342975044381.26, Mediana: 18269239000127.0, DesvPad: 12828862389621.43]
 
-  8. `fonteRecurso` ➔ Nulos: **76.29%** (148 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **12** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] | 📝 **Estatísticas (Texto):** [Tam Mín: 23, Tam Máx: 112, Tam Média: 52.91, DesvPad Tam: 17.58]
+  8. `fonteRecurso` ➔ Nulos: **76.68%** (148 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **11** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] | 📝 **Estatísticas (Texto):** [Tam Mín: 23, Tam Máx: 112, Tam Média: 53.18, DesvPad Tam: 17.68]
 
-  9. `naturezaDespesa` ➔ Nulos: **76.8%** (149 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **19** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] | 📝 **Estatísticas (Texto):** [Tam Mín: 30, Tam Máx: 73, Tam Média: 43.91, DesvPad Tam: 12.78]
+  9. `naturezaDespesa` ➔ Nulos: **77.2%** (149 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **19** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] | 📝 **Estatísticas (Texto):** [Tam Mín: 30, Tam Máx: 73, Tam Média: 44.2, DesvPad Tam: 12.78]
 
-  10. `nomeFornecedor` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **72** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 12, Tam Máx: 70, Tam Média: 45.71, DesvPad Tam: 11.76]
+  10. `nomeFornecedor` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **71** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 12, Tam Máx: 70, Tam Média: 45.7, DesvPad Tam: 11.79]
 
-  11. `programaTrabalho` ➔ Nulos: **77.32%** (150 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **19** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] | 📝 **Estatísticas (Texto):** [Tam Mín: 46, Tam Máx: 114, Tam Média: 69.32, DesvPad Tam: 21.36]
+  11. `programaTrabalho` ➔ Nulos: **77.72%** (150 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **19** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] | 📝 **Estatísticas (Texto):** [Tam Mín: 46, Tam Máx: 114, Tam Média: 69.6, DesvPad Tam: 21.52]
 
-  12. `saldo` ➔ Nulos: **0.52%** (1 nulos) | Zeros: **42.78%** (83 zeros) | Distintos: **84** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 0.0, Máx: 505000.0, Média: 9801.98, Mediana: 201.46, DesvPad: 45549.42]
+  12. `saldo` ➔ Nulos: **0.52%** (1 nulos) | Zeros: **43.01%** (83 zeros) | Distintos: **83** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 0.0, Máx: 505000.0, Média: 9843.7, Mediana: 201.46, DesvPad: 45664.21]
 
   13. `situacao` ➔ Nulos: **0.52%** (1 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **1** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 5, Tam Máx: 5, Tam Média: 5.0, DesvPad Tam: 0.0]
 
-  14. `valorGlobal` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.52%** (1 zeros) | Distintos: **109** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 0.0, Máx: 505000.0, Média: 11675.28, Mediana: 530.0, DesvPad: 47675.6]
+  14. `valorGlobal` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.52%** (1 zeros) | Distintos: **108** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 0.0, Máx: 505000.0, Média: 11726.48, Mediana: 530.0, DesvPad: 47793.63]
 
 ---
-### 🔹 Período: None até 1991
+### 🔹 Período: None
 - **Quantidade Total de Colunas:** `0`
   - *Colunas removidas/alteradas:* Nenhuma
 
 **Arquivos Vinculados ao Período:**
   - 📄 **`Empenhos-3024.csv`** *(ID: `81ecafd8-68dd-4200-ba61-6b111a3699a9`)*
   - 📄 **`Empenhos-5024.csv`** *(ID: `7cf61401-2a8f-442a-9325-caceb7604a0a`)*
-  - 📄 **`Empenhos-1991.csv`** *(ID: `24e3a501-e87e-4773-8d65-222024e588f6`)*
 
 **Análise de Qualidade das Colunas (Consolidada por Período):**
 
   - *Nenhuma métrica obtida para este período.*
 ---
-### 🔹 Período: 2001 até 2026
+### 🔹 Período: 1991 até 2032
 - **Quantidade Total de Colunas:** `14`
   - *Colunas removidas/alteradas:* Nenhuma
 
 **Arquivos Vinculados ao Período:**
+  - 📄 **`Empenhos-1991.csv`** *(ID: `24e3a501-e87e-4773-8d65-222024e588f6`)*
   - 📄 **`Empenhos-2001.csv`** *(ID: `f5291377-c675-4a98-8982-daeb1b93ca56`)*
   - 📄 **`Empenhos-2006.csv`** *(ID: `b423d494-3c3a-42c0-8d46-03b82729e12f`)*
   - 📄 **`Empenhos-2008.csv`** *(ID: `70be15fd-682b-4e77-9ed5-a9933512870b`)*
@@ -325,91 +329,38 @@ Este documento apresenta um resumo consolidado das bases de dados por período, 
   - 📄 **`Empenhos-2024.csv`** *(ID: `5cfe1779-1468-4a7a-9f67-cbd006ed3475`)*
   - 📄 **`Empenhos-2025.csv`** *(ID: `d8d5b375-1b69-44ff-aadd-d5a467323918`)*
   - 📄 **`Empenhos-2026.csv`** *(ID: `ffd20ce7-7f30-404b-a3be-a838e6706336`)*
-
-**Análise de Qualidade das Colunas (Consolidada por Período):**
-
-  1. `Id` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **187565** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 1.0, Máx: 187761.0, Média: 93949.21, Mediana: 93978.0, DesvPad: 54187.27]
-
-  2. `NumeroDocumento` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **65472** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 10, Tam Máx: 69, Tam Média: 35.38, DesvPad Tam: 17.97]
-
-  3. `NumeroEmpenho` ➔ Nulos: **0.0%** (1 nulos) | Zeros: **0.01%** (14 zeros) | Distintos: **54860** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 1, Tam Máx: 50, Tam Média: 10.76, DesvPad Tam: 1.69]
-
-  4. `NumeroProcesso` ➔ Nulos: **0.41%** (771 nulos) | Zeros: **0.0%** (2 zeros) | Distintos: **26399** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 1, Tam Máx: 31, Tam Média: 9.92, DesvPad Tam: 1.86]
-
-  5. `TipoDocumento` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **16** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 7, Tam Máx: 43, Tam Média: 19.02, DesvPad Tam: 14.48]
-
-  6. `TipoEmpenho` ➔ Nulos: **75.58%** (141770 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **3** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] | 📝 **Estatísticas (Texto):** [Tam Mín: 6, Tam Máx: 10, Tam Média: 8.87, DesvPad Tam: 1.41]
-
-  7. `cnpjFornecedor` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **6795** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 9, Tam Máx: 14, Tam Média: 13.94, DesvPad Tam: 0.42]
-
-  8. `fonteRecurso` ➔ Nulos: **89.53%** (167931 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **164** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 20, Tam Máx: 112, Tam Média: 56.75, DesvPad Tam: 20.67]
-
-  9. `naturezaDespesa` ➔ Nulos: **89.87%** (168557 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **343** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 17, Tam Máx: 109, Tam Média: 42.77, DesvPad Tam: 12.85]
-
-  10. `nomeFornecedor` ➔ Nulos: **0.0%** (1 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **7915** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 1, Tam Máx: 142, Tam Média: 38.58, DesvPad Tam: 14.36]
-
-  11. `programaTrabalho` ➔ Nulos: **90.41%** (169572 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **790** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 40, Tam Máx: 159, Tam Média: 66.81, DesvPad Tam: 20.05]
-
-  12. `saldo` ➔ Nulos: **75.58%** (141770 nulos) | Zeros: **5.2%** (9746 zeros) | Distintos: **23495** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: -3846.68, Máx: 270507415.51, Média: 82923.07, Mediana: 2013.36, DesvPad: 1645859.53]
-
-  13. `situacao` ➔ Nulos: **75.58%** (141770 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **1** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] | 📝 **Estatísticas (Texto):** [Tam Mín: 5, Tam Máx: 5, Tam Média: 5.0, DesvPad Tam: 0.0]
-
-  14. `valorGlobal` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.34%** (640 zeros) | Distintos: **102631** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 0.0, Máx: 271089287.0, Média: 88652.22, Mediana: 3510.0, DesvPad: 1255078.61]
-
----
-### 🔹 Período: 2027
-- **Quantidade Total de Colunas:** `0`
-  - *Colunas removidas/alteradas:* Nenhuma
-
-**Arquivos Vinculados ao Período:**
   - 📄 **`Empenhos-2027.csv`** *(ID: `c062f0c1-8668-4c4b-8623-9d8b07bfd514`)*
-
-**Análise de Qualidade das Colunas (Consolidada por Período):**
-
-  - *Nenhuma métrica obtida para este período.*
----
-### 🔹 Período: 2032
-- **Quantidade Total de Colunas:** `14`
-  - *Colunas removidas/alteradas:* Nenhuma
-
-**Arquivos Vinculados ao Período:**
   - 📄 **`Empenhos-2032.csv`** *(ID: `5278768f-1dc9-4153-b674-31866522b598`)*
 
 **Análise de Qualidade das Colunas (Consolidada por Período):**
 
-  1. `Id` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **3** 🟢 [Enum] | 📊 **Estatísticas (Numérica):** [Mín: 85221.0, Máx: 131828.0, Média: 100757.0, Mediana: 85222.0, DesvPad: 21970.51]
+  1. `Id` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **73949** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 1.0, Máx: 195243.0, Média: 69295.03, Mediana: 48329.0, DesvPad: 55211.85]
 
-  2. `NumeroDocumento` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **1** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 53, Tam Máx: 53, Tam Média: 53.0, DesvPad Tam: 0.0]
+  2. `NumeroDocumento` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **51424** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 10, Tam Máx: 69, Tam Média: 35.27, DesvPad Tam: 14.65]
 
-  3. `NumeroEmpenho` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **1** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 11, Tam Máx: 11, Tam Média: 11.0, DesvPad Tam: 0.0]
+  3. `NumeroEmpenho` ➔ Nulos: **0.0%** (1 nulos) | Zeros: **0.01%** (8 zeros) | Distintos: **44232** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 1, Tam Máx: 50, Tam Média: 10.88, DesvPad Tam: 1.86]
 
-  4. `NumeroProcesso` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **1** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 10, Tam Máx: 10, Tam Média: 10.0, DesvPad Tam: 0.0]
+  4. `NumeroProcesso` ➔ Nulos: **0.84%** (695 nulos) | Zeros: **0.0%** (2 zeros) | Distintos: **20635** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 1, Tam Máx: 31, Tam Média: 9.52, DesvPad Tam: 1.77]
 
-  5. `TipoDocumento` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **1** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 43, Tam Máx: 43, Tam Média: 43.0, DesvPad Tam: 0.0]
+  5. `TipoDocumento` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **16** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 7, Tam Máx: 43, Tam Média: 18.78, DesvPad Tam: 12.21]
 
-  6. `TipoEmpenho` ➔ Nulos: **100.0%** (3 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **0** 🟢 [Enum]
+  6. `TipoEmpenho` ➔ Nulos: **45.97%** (38078 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **3** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] | 📝 **Estatísticas (Texto):** [Tam Mín: 6, Tam Máx: 10, Tam Média: 8.86, DesvPad Tam: 1.42]
 
-  7. `cnpjFornecedor` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **1** 🟢 [Enum] | 📊 **Estatísticas (Numérica):** [Mín: 10586940000168.0, Máx: 10586940000168.0, Média: 10586940000168.0, Mediana: 10586940000168.0, DesvPad: 0.0]
+  7. `cnpjFornecedor` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **5722** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 11, Tam Máx: 14, Tam Média: 13.95, DesvPad Tam: 0.39]
 
-  8. `fonteRecurso` ➔ Nulos: **100.0%** (3 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **0** 🟢 [Enum]
+  8. `fonteRecurso` ➔ Nulos: **76.83%** (63643 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **164** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 20, Tam Máx: 112, Tam Média: 56.4, DesvPad Tam: 20.28]
 
-  9. `naturezaDespesa` ➔ Nulos: **100.0%** (3 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **0** 🟢 [Enum]
+  9. `naturezaDespesa` ➔ Nulos: **77.49%** (64189 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **342** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 17, Tam Máx: 109, Tam Média: 42.83, DesvPad Tam: 12.85]
 
-  10. `nomeFornecedor` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **1** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 42, Tam Máx: 42, Tam Média: 42.0, DesvPad Tam: 0.0]
+  10. `nomeFornecedor` ➔ Nulos: **0.0%** (1 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **6751** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 1, Tam Máx: 127, Tam Média: 39.43, DesvPad Tam: 14.0]
 
-  11. `programaTrabalho` ➔ Nulos: **100.0%** (3 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **0** 🟢 [Enum]
+  11. `programaTrabalho` ➔ Nulos: **78.71%** (65201 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **786** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 40, Tam Máx: 159, Tam Média: 66.94, DesvPad Tam: 20.14]
 
-  12. `saldo` ➔ Nulos: **100.0%** (3 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **0** 🟢 [Enum]
+  12. `saldo` ➔ Nulos: **45.97%** (38078 nulos) | Zeros: **11.6%** (9612 zeros) | Distintos: **23040** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: -3846.68, Máx: 270507415.51, Média: 83810.65, Mediana: 2002.0, DesvPad: 1663531.19]
 
-  13. `situacao` ➔ Nulos: **100.0%** (3 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **0** 🟢 [Enum]
+  13. `situacao` ➔ Nulos: **45.97%** (38078 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **1** 🟢 [Enum] ⚠️ [Caso 1: >50 Nulos/Zeros] | 📝 **Estatísticas (Texto):** [Tam Mín: 5, Tam Máx: 5, Tam Média: 5.0, DesvPad Tam: 0.0]
 
-  14. `valorGlobal` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **3** 🟢 [Enum] | 📊 **Estatísticas (Numérica):** [Mín: 55.02, Máx: 4930.2, Média: 3171.76, Mediana: 4530.07, DesvPad: 2209.92]
-
-
-> **⚠️ Aviso: Colunas com exatamente as mesmas estatísticas de dados (possíveis colunas duplicadas com nomes diferentes):**
-
-> - `TipoEmpenho`, `fonteRecurso`, `naturezaDespesa`, `programaTrabalho`, `saldo`, `situacao`
-
+  14. `valorGlobal` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.72%** (598 zeros) | Distintos: **51861** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 0.0, Máx: 270507415.51, Média: 86110.0, Mediana: 3337.25, DesvPad: 1333980.76]
 
 ---
 
@@ -459,23 +410,23 @@ Este documento apresenta um resumo consolidado das bases de dados por período, 
 
 **Análise de Qualidade das Colunas (Consolidada por Período):**
 
-  1. `DataAlteracao` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **1913** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 19, Tam Máx: 19, Tam Média: 19.0, DesvPad Tam: 0.0]
+  1. `DataAlteracao` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **1951** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 19, Tam Máx: 19, Tam Média: 19.0, DesvPad Tam: 0.0]
 
-  2. `DataFimVigencia` ➔ Nulos: **10.46%** (442 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **1493** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 19, Tam Máx: 19, Tam Média: 19.0, DesvPad Tam: 0.0]
+  2. `DataFimVigencia` ➔ Nulos: **10.01%** (443 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **1546** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 19, Tam Máx: 19, Tam Média: 19.0, DesvPad Tam: 0.0]
 
-  3. `Id` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **4226** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 1.0, Máx: 4226.0, Média: 2113.5, Mediana: 2113.5, DesvPad: 1219.94]
+  3. `Id` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **3490** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 1.0, Máx: 4425.0, Média: 2168.13, Mediana: 2136.0, DesvPad: 1230.82]
 
-  4. `NumeroDocumento` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **1736** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 15, Tam Máx: 69, Tam Média: 24.91, DesvPad Tam: 9.86]
+  4. `NumeroDocumento` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **1810** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 15, Tam Máx: 69, Tam Média: 25.09, DesvPad Tam: 9.83]
 
-  5. `NumeroProcesso` ➔ Nulos: **0.12%** (5 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **1546** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 7, Tam Máx: 31, Tam Média: 9.92, DesvPad Tam: 2.17]
+  5. `NumeroProcesso` ➔ Nulos: **0.11%** (5 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **1609** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 7, Tam Máx: 31, Tam Média: 9.94, DesvPad Tam: 2.17]
 
-  6. `TipoAlteracao` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **87** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 5, Tam Máx: 123, Tam Média: 27.6, DesvPad Tam: 19.79]
+  6. `TipoAlteracao` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **87** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 5, Tam Máx: 123, Tam Média: 27.77, DesvPad Tam: 19.72]
 
-  7. `TipoDocumento` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **9** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 7, Tam Máx: 43, Tam Média: 9.25, DesvPad Tam: 6.39]
+  7. `TipoDocumento` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **9** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 7, Tam Máx: 43, Tam Média: 9.21, DesvPad Tam: 6.29]
 
-  8. `TipoFormalizacao` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **3** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 8, Tam Máx: 19, Tam Média: 14.09, DesvPad Tam: 2.91]
+  8. `TipoFormalizacao` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **3** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 8, Tam Máx: 19, Tam Média: 14.14, DesvPad Tam: 2.91]
 
-  9. `ValorAlteracao` ➔ Nulos: **33.96%** (1435 nulos) | Zeros: **13.87%** (586 zeros) | Distintos: **1979** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 0.0, Máx: 320345267.0, Média: 3000345.02, Mediana: 34200.0, DesvPad: 16737741.98]
+  9. `ValorAlteracao` ➔ Nulos: **34.1%** (1509 nulos) | Zeros: **13.24%** (586 zeros) | Distintos: **2091** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 0.0, Máx: 320345267.0, Média: 3023469.11, Mediana: 37583.05, DesvPad: 16541825.22]
 
 ---
 ### 🔹 Período: 2027 até 2032
@@ -523,20 +474,20 @@ Este documento apresenta um resumo consolidado das bases de dados por período, 
 
 **Análise de Qualidade das Colunas (Consolidada por Período):**
 
-  1. `DataFim` ➔ Nulos: **6.71%** (1106 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **3170** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 19, Tam Máx: 19, Tam Média: 19.0, DesvPad Tam: 0.0]
+  1. `DataFim` ➔ Nulos: **6.75%** (1113 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **3174** ⚠️ [Caso 1: >50 Nulos/Zeros] ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 19, Tam Máx: 19, Tam Média: 19.0, DesvPad Tam: 0.0]
 
-  2. `DataInicio` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **3221** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 19, Tam Máx: 19, Tam Média: 19.0, DesvPad Tam: 0.0]
+  2. `DataInicio` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **3228** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 19, Tam Máx: 19, Tam Média: 19.0, DesvPad Tam: 0.0]
 
-  3. `Funcao` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **14** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 6, Tam Máx: 21, Tam Média: 7.91, DesvPad Tam: 3.68]
+  3. `Funcao` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **14** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 6, Tam Máx: 21, Tam Média: 7.92, DesvPad Tam: 3.69]
 
-  4. `Id` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **16481** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 2.0, Máx: 63930.0, Média: 42874.9, Mediana: 43837.0, DesvPad: 14627.44]
+  4. `Id` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **16498** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 3.0, Máx: 66558.0, Média: 40698.04, Mediana: 35701.5, DesvPad: 17167.59]
 
-  5. `Nome` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **2188** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 7, Tam Máx: 63, Tam Média: 24.24, DesvPad Tam: 5.99]
+  5. `Nome` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **2193** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 7, Tam Máx: 63, Tam Média: 24.25, DesvPad Tam: 6.0]
 
-  6. `Setor` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **1021** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 1, Tam Máx: 127, Tam Média: 28.91, DesvPad Tam: 13.34]
+  6. `Setor` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **1026** ⚠️ [Caso 2: >50 Distintos] | 📝 **Estatísticas (Texto):** [Tam Mín: 1, Tam Máx: 127, Tam Média: 28.9, DesvPad Tam: 13.35]
 
   7. `Situacao` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **3** 🟢 [Enum] | 📝 **Estatísticas (Texto):** [Tam Mín: 5, Tam Máx: 7, Tam Média: 5.41, DesvPad Tam: 0.81]
 
-  8. `idContrato` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **11747** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 1.0, Máx: 79483.0, Média: 16125.49, Mediana: 11215.0, DesvPad: 15087.63]
+  8. `idContrato` ➔ Nulos: **0.0%** (0 nulos) | Zeros: **0.0%** (0 zeros) | Distintos: **11756** ⚠️ [Caso 2: >50 Distintos] | 📊 **Estatísticas (Numérica):** [Mín: 1.0, Máx: 81841.0, Média: 46879.86, Mediana: 44987.0, DesvPad: 18566.22]
 
 ---

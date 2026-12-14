@@ -1,5 +1,8 @@
 # Relatório de Análise Estrutural de Dados - CKAN
 
+**Data da consulta aos dados:** 14/12/2026 às 17:57:58
+
+
 Este documento apresenta um resumo consolidado das bases de dados, evolução dos períodos,
 variações de colunas e mapeamento de arquivos obtidos do portal de transparência.
 
@@ -113,6 +116,8 @@ CnpjFormatado, CnpjFornecedor, DataCelebracao, DataFimVigencia, DataInicioVigenc
 
   - 📄 `Contratos-2028.csv` *(ID: `ff1b6e80-9feb-4623-a7e3-758174ecb988`)*
 
+  - 📄 `Contratos-2029.csv` *(ID: `15f0b6d9-e2d6-4ef0-b085-8f69442fd542`)*
+
   - 📄 `Contratos-2032.csv` *(ID: `6fe0aaeb-424d-4f23-bb63-77459f2f030d`)*
 
 
@@ -152,7 +157,7 @@ Id, NumeroDocumento, NumeroEmpenho, NumeroProcesso, TipoDocumento, TipoEmpenho, 
 </details>
 
 ---
-### 🔹 Período: None até 1991
+### 🔹 Período: None
 - **Quantidade Total de Colunas:** `0`
 	- *Colunas removidas (estavam no anterior, mas não agora):* 14
 	`Id`, `NumeroDocumento`, `NumeroEmpenho`, `NumeroProcesso`, `TipoDocumento`, `TipoEmpenho`, `cnpjFornecedor`, `fonteRecurso`, `naturezaDespesa`, `nomeFornecedor`, `programaTrabalho`, `saldo`, `situacao`, `valorGlobal`
@@ -165,8 +170,6 @@ Id, NumeroDocumento, NumeroEmpenho, NumeroProcesso, TipoDocumento, TipoEmpenho, 
 
   - 📄 `Empenhos-5024.csv` *(ID: `7cf61401-2a8f-442a-9325-caceb7604a0a`)*
 
-  - 📄 `Empenhos-1991.csv` *(ID: `24e3a501-e87e-4773-8d65-222024e588f6`)*
-
 
 <details>
 <summary><b>Ver lista completa de colunas neste período (0 colunas)</b></summary>
@@ -178,7 +181,7 @@ Id, NumeroDocumento, NumeroEmpenho, NumeroProcesso, TipoDocumento, TipoEmpenho, 
 </details>
 
 ---
-### 🔹 Período: 2001 até 2026
+### 🔹 Período: 1991 até 2032
 - **Quantidade Total de Colunas:** `14`
 - *Colunas removidas (estavam no anterior, mas não agora):* Nenhuma
 	- *Colunas alteradas/adicionadas (estão agora, mas não no anterior):* 14
@@ -186,6 +189,8 @@ Id, NumeroDocumento, NumeroEmpenho, NumeroProcesso, TipoDocumento, TipoEmpenho, 
 - *Colunas mantidas (estavam no anterior e continuam agora):* Nenhuma
 
 **Arquivos/Recursos Vinculados:**
+
+  - 📄 `Empenhos-1991.csv` *(ID: `24e3a501-e87e-4773-8d65-222024e588f6`)*
 
   - 📄 `Empenhos-2001.csv` *(ID: `f5291377-c675-4a98-8982-daeb1b93ca56`)*
 
@@ -229,47 +234,7 @@ Id, NumeroDocumento, NumeroEmpenho, NumeroProcesso, TipoDocumento, TipoEmpenho, 
 
   - 📄 `Empenhos-2026.csv` *(ID: `ffd20ce7-7f30-404b-a3be-a838e6706336`)*
 
-
-<details>
-<summary><b>Ver lista completa de colunas neste período (14 colunas)</b></summary>
-
-
-```text
-Id, NumeroDocumento, NumeroEmpenho, NumeroProcesso, TipoDocumento, TipoEmpenho, cnpjFornecedor, fonteRecurso, naturezaDespesa, nomeFornecedor, programaTrabalho, saldo, situacao, valorGlobal
-```
-</details>
-
----
-### 🔹 Período: 2027
-- **Quantidade Total de Colunas:** `0`
-	- *Colunas removidas (estavam no anterior, mas não agora):* 14
-	`Id`, `NumeroDocumento`, `NumeroEmpenho`, `NumeroProcesso`, `TipoDocumento`, `TipoEmpenho`, `cnpjFornecedor`, `fonteRecurso`, `naturezaDespesa`, `nomeFornecedor`, `programaTrabalho`, `saldo`, `situacao`, `valorGlobal`
-- *Colunas alteradas/adicionadas (estão agora, mas não no anterior):* Nenhuma
-- *Colunas mantidas (estavam no anterior e continuam agora):* Nenhuma
-
-**Arquivos/Recursos Vinculados:**
-
   - 📄 `Empenhos-2027.csv` *(ID: `c062f0c1-8668-4c4b-8623-9d8b07bfd514`)*
-
-
-<details>
-<summary><b>Ver lista completa de colunas neste período (0 colunas)</b></summary>
-
-
-```text
-
-```
-</details>
-
----
-### 🔹 Período: 2032
-- **Quantidade Total de Colunas:** `14`
-- *Colunas removidas (estavam no anterior, mas não agora):* Nenhuma
-	- *Colunas alteradas/adicionadas (estão agora, mas não no anterior):* 14
-	`Id`, `NumeroDocumento`, `NumeroEmpenho`, `NumeroProcesso`, `TipoDocumento`, `TipoEmpenho`, `cnpjFornecedor`, `fonteRecurso`, `naturezaDespesa`, `nomeFornecedor`, `programaTrabalho`, `saldo`, `situacao`, `valorGlobal`
-- *Colunas mantidas (estavam no anterior e continuam agora):* Nenhuma
-
-**Arquivos/Recursos Vinculados:**
 
   - 📄 `Empenhos-2032.csv` *(ID: `5278768f-1dc9-4153-b674-31866522b598`)*
 

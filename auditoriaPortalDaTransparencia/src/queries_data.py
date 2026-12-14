@@ -4,7 +4,7 @@ from ckanapi import RemoteCKAN
 import pandas as pd
 from tqdm import tqdm
 import time
-
+from datetime import datetime
 from queries_headers import agrupar_recursos_dataset, analisar_colunas_por_periodo
 
 _LIMIT_MAXIMO_REGISTROS_POR_PAGINA = 10000  # Limite máximo de registros por página para evitar travamentos
@@ -350,6 +350,8 @@ def gerar_analise_das_colunas_dados(
 
   linhas = []
   linhas.append("# Relatório de Análise Estrutural e Qualidade de Dados - CKAN")
+  data_consulta = datetime.now().strftime("%d/%m/%Y às %H:%M:%S")
+  linhas.append(f"\n**Data da consulta aos dados:** {data_consulta}\n")
   linhas.append(
       "\nEste documento apresenta um resumo consolidado das bases de dados por período, "
       "evolução das colunas, métricas de qualidade e estatísticas numéricas consolidadas "

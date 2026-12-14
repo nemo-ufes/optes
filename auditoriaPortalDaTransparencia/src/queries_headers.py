@@ -1,3 +1,4 @@
+from datetime import datetime
 import os
 import requests
 import re
@@ -259,6 +260,9 @@ def gerar_analise_das_colunas_headers(
   linhas = []
 
   linhas.append("# Relatório de Análise Estrutural de Dados - CKAN")
+  
+  data_consulta = datetime.now().strftime("%d/%m/%Y às %H:%M:%S")
+  linhas.append(f"\n**Data da consulta aos dados:** {data_consulta}\n")
   linhas.append(
       "\nEste documento apresenta um resumo consolidado das bases de dados,"
       " evolução dos períodos,\nvariações de colunas e mapeamento de arquivos"

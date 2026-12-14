@@ -1,5 +1,7 @@
 # Relatório de Auditoria com Arquivo Local
 
+- **Data/Hora de Criação do Arquivo:** `14/12/2026 às 17:41:31`
+
 - **Caminho do Arquivo:** `arquivos/orcamentosdespesa-2025.csv`
 - **Total de Linhas Auditadas:** `72523`
 - **Total de Colunas:** `42`

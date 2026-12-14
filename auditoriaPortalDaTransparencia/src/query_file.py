@@ -3,7 +3,7 @@ import pandas as pd
 import numpy as np
 import csv
 from tqdm import tqdm
-
+from datetime import datetime
 _LIMIT_NULOS_POR_COLUNA = 50
 _LIMIT_DISTINTOS_POR_COLUNA = 50
 _CHUNKSIZE = 100000  # Tamanho do bloco em linhas para leitura eficiente de arquivos >1GB sem estourar a memória
@@ -245,9 +245,14 @@ def gerar_relatorio_arquivo_local(
 
   colunas_mesmas_stats = identificar_colunas_mesmas_estatisticas(analise_colunas)
 
+  stats_arq = Path(caminho_arquivo).stat()
+  ts_criacao = getattr(stats_arq, "st_birthtime", stats_arq.st_ctime)
+  data_criacao_arquivo = datetime.fromtimestamp(ts_criacao).strftime("%d/%m/%Y às %H:%M:%S")
+
   # Montagem do Relatório em Markdown
   linhas = []
   linhas.append(f"# Relatório de Auditoria com Arquivo Local")
+  linhas.append(f"\n- **Data/Hora de Criação do Arquivo:** `{data_criacao_arquivo}`")
   linhas.append(f"\n- **Caminho do Arquivo:** `{caminho_arquivo}`")
   linhas.append(f"- **Total de Linhas Auditadas:** `{total_linhas}`")
   linhas.append(f"- **Total de Colunas:** `{len(colunas_ordenadas)}`\n")
@@ -344,21 +349,21 @@ _PREFIXO_SAIDA = "generated/analise_de_arquivos/"
 
 def analisar_arquivo_base_de_receitas():
   gerar_relatorio_arquivo_local(
-      caminho_arquivo="arquivos/Receitas-2025.csv",
-      nome_arquivo_saida="analise_Receitas-2025.md",
-      caminho_saida=_PREFIXO_SAIDA+ "base-receitas/"
+      caminho_arquivo="arquivos/receitas-2025.csv",
+      nome_arquivo_saida="analise_receitas-2025.md",
+      caminho_saida=_PREFIXO_SAIDA+ "receitas/"
   )
 
 def analisar_arquivos_base__de_despesas():
-  path_saida = _PREFIXO_SAIDA + "base-despesas/"
+  path_saida = _PREFIXO_SAIDA + "despesas/"
+  # gerar_relatorio_arquivo_local(
+  #         caminho_arquivo="arquivos/orcamentosexecucoes-2025.csv",
+  #         nome_arquivo_saida="analise_orcamentosExecucoes-2025.md",
+  #         caminho_saida=path_saida
+  #     )
   gerar_relatorio_arquivo_local(
-          caminho_arquivo="arquivos/orcamentosexecucoes-2025.csv",
-          nome_arquivo_saida="analise_orcamentosExecucoes-2025.md",
-          caminho_saida=path_saida
-      )
-  gerar_relatorio_arquivo_local(
-          caminho_arquivo="arquivos/RestosAPagar-2024.csv",
-          nome_arquivo_saida="analise_RestosAPagar-2024.md",
+          caminho_arquivo="arquivos/restosapagar-2024.csv",
+          nome_arquivo_saida="analise_restosapagar-2024.md",
           caminho_saida=path_saida
       )
   gerar_relatorio_arquivo_local(

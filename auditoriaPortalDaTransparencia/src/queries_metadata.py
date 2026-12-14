@@ -239,6 +239,8 @@ def gerar_analise_metadados(
 
   linhas = []
   linhas.append("# Relatório de Análise de Metadados - CKAN")
+  data_consulta = datetime.now().strftime("%d/%m/%Y às %H:%M:%S")
+  linhas.append(f"\n**Data da consulta aos dados:** {data_consulta}\n")
   linhas.append(
       "\nEste documento apresenta a auditoria de arquivos desatualizados, o comparativo "
       "par a par entre os grupos de metadados, as chaves presentes e a indicação de chaves internas "
