@@ -12,9 +12,11 @@ kind OrgaoPublico specializes UnidadeAdministrativaPublica {
     @componenthood [1] <>-- [1..*] UnidadeDeOrgaoPublico
 }
 
+category EntidadeLegal of functional-complexes
+
 /// Pessoa jurídica criada ou reconhecida pelo Direito Público para
 /// integrar a administração pública com personalidade jurídica própria.
-category EntidadeLegal specializes UnidadeAdministrativaPublica
+category EntidadeLegalPublica specializes EntidadeLegal, UnidadeAdministrativaPublica
 
 kind PessoaJuridica specializes EntidadeLegal
 
@@ -31,7 +33,7 @@ roleMixin UnidadeGestora of functional-complexes specializes UnidadeAdministrati
 
 disjoint complete genset unidadesAdministrativasPublicas where
     OrgaoPublico,
-    EntidadeLegal,
+    EntidadeLegalPublica,
     UnidadeDeOrgaoPublico
 specializes UnidadeAdministrativaPublica
 
