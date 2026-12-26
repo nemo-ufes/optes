@@ -1,0 +1,57 @@
+/// Estrutura organizacional da administração pública.
+/// @label:pt-br Administração Pública
+/// @namespace https://w3id.org/optes/admin-publica#
+ontology administracaoPublica
+
+/// Unidade funcional que integra a administração pública.
+category UnidadeAdministrativaPublica of functional-complexes
+
+/// Organização pública que atua como parte da estrutura administrativa,
+/// mas não possui personalidade jurídica própria.
+kind OrgaoPublico specializes UnidadeAdministrativaPublica {
+    @componenthood [1] <>-- [1..*] UnidadeDeOrgaoPublico
+}
+
+/// Pessoa jurídica criada ou reconhecida pelo Direito Público para
+/// integrar a administração pública com personalidade jurídica própria.
+category EntidadeLegal specializes UnidadeAdministrativaPublica
+
+kind PessoaJuridica specializes EntidadeLegal
+
+kind EntidadeDespersonalizada specializes EntidadeLegal
+/// Unidade interna dotada de estrutura administrativa própria dentro de
+/// um órgão público.
+kind UnidadeDeOrgaoPublico specializes UnidadeAdministrativaPublica
+
+/// Condição administrativa exercida por uma unidade apta a realizar,
+/// registrar e responder pela gestão orçamentária, financeira ou patrimonial.
+roleMixin UnidadeGestora of functional-complexes specializes UnidadeAdministrativaPublica
+
+
+
+disjoint complete genset unidadesAdministrativasPublicas where
+    OrgaoPublico,
+    EntidadeLegal,
+    UnidadeDeOrgaoPublico
+specializes UnidadeAdministrativaPublica
+
+
+/// @pt-br Os órgãos orçamentários, por sua vez, correspondem a agrupamentos de unidades orçamentárias. As dotações são consignadas às unidades orçamentárias, responsáveis pela realização das ações.
+/// Cite MCASP - 11º Edicao: Parte Il: Seções 4.2.1
+role OrgaoPublicoOrcamentario specializes OrgaoPublico
+
+/// @pt-br Constitui unidade orçamentária o agrupamento de serviços subordinados ao mesmo órgão ou repartição a que serão consignadas dotações próprias.
+/// Cite LEI No 4.320, DE 17 DE MARÇO DE 1964
+role UnidadeOrcamentaria specializes UnidadeDeOrgaoPublico{
+    @componenthood [1..*] --<> [1] (const) OrgaoPublicoOrcamentario
+}
+
+
+/// @pt-br Considera-se instituição financeira, para efeito desta lei, a pessoa jurídica de direito público ou privado, que tenha como atividade principal ou acessória, cumulativamente ou não, a captação, intermediação ou aplicação de recursos financeiros (Vetado) de terceiros, em moeda nacional ou estrangeira, ou a custódia, emissão, distribuição, negociação, intermediação ou administração de valores mobiliários.
+/// Cite LEI No 7.492, DE 16 DE JUNHO DE 1986.
+/// Na definição da lei é denominado instituição financeira, mas popularmente é conhecido como Banco.
+subkind Banco specializes PessoaJuridica{
+    codigo: const string [1]
+    codigoAgenciaOrigem: const string [1]
+    codigoDomicilioBancarioOrigem: const string [1]
+}

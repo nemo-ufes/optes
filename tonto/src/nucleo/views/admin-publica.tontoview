@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "content": {
+    "scope": "file",
+    "showExternalReferences": true,
+    "showDatatypes": true,
+    "showGensets": true,
+    "derivedMaterialMode": "both"
+  },
+  "display": {
+    "taxonomyOnly": false,
+    "partonomyOnly": false,
+    "routing": "straight",
+    "fontFamily": "sans",
+    "fontSize": "medium",
+    "showAttributes": false,
+    "showCardinalities": true,
+    "showExactlyOne": false,
+    "showRelationNames": true,
+    "showRelationStereotypes": true,
+    "showEndDecorations": true,
+    "showRoleNames": true,
+    "showColors": true,
+    "transparentBackground": false,
+    "showLegend": false,
+    "showPackageGroups": true,
+    "qualifyNames": false
+  },
+  "layout": {
+    "direction": "DOWN",
+    "associationDistance": 100,
+    "nodeSpacing": 60,
+    "rankSpacing": 100,
+    "groupByPackage": false
+  },
+  "nodes": {
+    "administracaoPublica::UnidadeAdministrativaPublica": {
+      "x": 96,
+      "y": 544
+    },
+    "administracaopublica::OrgaoPublico": {
+      "x": 478,
+      "y": 214
+    },
+    "administracaopublica::EntidadeLegal": {
+      "x": 63,
+      "y": 214
+    },
+    "administracaopublica::UnidadeDeOrgaoPublico": {
+      "x": 617,
+      "y": 409
+    },
+    "administracaoPublica::UnidadeGestora": {
+      "x": 432,
+      "y": 544
+    },
+    "administracaoPublica::OrgaoComoUnidadeGestora": {
+      "x": 104,
+      "y": 856
+    },
+    "administracaoPublica::EntidadeLegalComoUnidadeGestora": {
+      "x": -120,
+      "y": 944
+    },
+    "administracaopublica::UnidadeDeOrgaoComoUnidadeGestora": {
+      "x": 214,
+      "y": 609
+    },
+    "admin-publica::OrgaoPublico2": {
+      "x": 366,
+      "y": 607
+    },
+    "admin-publica::EntidadeLegal": {
+      "x": 141,
+      "y": 607
+    },
+    "admin-publica::UnidadeDeOrgaoPublico2": {
+      "x": 395,
+      "y": 806
+    },
+    "admin-publica::UnidadeGestora2": {
+      "x": 600,
+      "y": 944
+    },
+    "admin-publica::AtribuicaoDaUnidadeGestora": {
+      "x": 147,
+      "y": 220
+    },
+    "administracaoPublica::UnidadeDeOrgaoPublico": {
+      "x": 432,
+      "y": 720
+    },
+    "administracaoPublica::OrgaoPublico": {
+      "x": 144,
+      "y": 720
+    },
+    "administracaoPublica::EntidadeLegal": {
+      "x": -144,
+      "y": 720
+    },
+    "administracaoPublica::UnidadeDeOrgaoComoUnidadeGestora": {
+      "x": 360,
+      "y": 928
+    },
+    "administracaoPublica::PessoaJuridica": {
+      "x": -264,
+      "y": 848
+    },
+    "administracaoPublica::EntidadeDespersonalizada": {
+      "x": -112,
+      "y": 840
+    },
+    "administracaoPublica::UnidadeOrcamentaria": {
+      "x": 424,
+      "y": 840
+    },
+    "administracaoPublica::OrgaoPublicoOrcamentario": {
+      "x": 104,
+      "y": 840
+    },
+    "administracaoPublica::Banco": {
+      "x": -264,
+      "y": 952
+    }
+  },
+  "edges": {}
+}

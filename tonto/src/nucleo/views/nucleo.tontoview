@@ -18,6 +18,7 @@
     "fontSize": "medium",
     "showAttributes": true,
     "showCardinalities": true,
+    "showExactlyOne": false,
     "showRelationNames": true,
     "showRelationStereotypes": true,
     "showEndDecorations": true,
@@ -41,40 +42,40 @@
       "y": 592
     },
     "nucleo::PessoaFisica": {
-      "x": 504,
-      "y": 472
+      "x": 880,
+      "y": 864
     },
     "nucleo::PessoaJuridica": {
       "x": 272,
       "y": 472
     },
     "nucleo::Regiao": {
-      "x": 152,
-      "y": 336
+      "x": 1136,
+      "y": 416
     },
     "nucleo::DocumentoContabil": {
       "x": 144,
       "y": 176
     },
     "nucleo::MicroRegiao": {
-      "x": -104,
-      "y": 336
+      "x": 880,
+      "y": 416
     },
     "nucleo::Municipio": {
-      "x": -104,
-      "y": 472
+      "x": 880,
+      "y": 552
     },
     "nucleo::Banco": {
-      "x": 336,
+      "x": 200,
       "y": 328
     },
     "nucleo::Convenio": {
-      "x": 624,
-      "y": 336
+      "x": 984,
+      "y": 1016
     },
     "nucleo::PoderDaFederacao": {
-      "x": -160,
-      "y": 592
+      "x": 824,
+      "y": 672
     },
     "nucleo::OrgaoOrcamentario": {
       "x": 56,
@@ -97,8 +98,8 @@
       "y": 384
     },
     "nucleo::DadosPessoaisAnonimizados": {
-      "x": 464,
-      "y": 664
+      "x": 568,
+      "y": 656
     },
     "nucleo::OrgaoPublicoOrcamentario": {
       "x": 224,
@@ -109,12 +110,16 @@
       "y": 872
     },
     "nucleo::EsferaOrcamentaria": {
-      "x": 336,
-      "y": 1008
+      "x": 600,
+      "y": 920
     },
     "nucleo::FonteOrcamentaria": {
+      "x": 768,
+      "y": 1024
+    },
+    "nucleo::DadosPessoaisAnonimizadosExpandido": {
       "x": 536,
-      "y": 1008
+      "y": 776
     }
   },
   "edges": {

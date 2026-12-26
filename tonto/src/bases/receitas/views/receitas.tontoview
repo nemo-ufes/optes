@@ -14,7 +14,7 @@
     "routing": "straight",
     "fontFamily": "sans",
     "fontSize": "medium",
-    "showAttributes": false,
+    "showAttributes": true,
     "showCardinalities": true,
     "showRelationNames": true,
     "showRelationStereotypes": true,
@@ -33,31 +33,31 @@
     "groupByPackage": true
   },
   "nodes": {
-    "base-receitas::NaturezaDaReceita": {
+    "receitas::NaturezaDaReceita": {
       "x": 1968,
-      "y": 904
+      "y": 840
     },
-    "base-receitas::FonteDaReceita": {
-      "x": 1064,
-      "y": 904
+    "receitas::FonteDaReceita": {
+      "x": 1032,
+      "y": 1040
     },
-    "base-receitas::ContaContabil": {
-      "x": 1472,
-      "y": 1032
+    "receitas::ContaContabil": {
+      "x": 1560,
+      "y": 1128
     },
-    "base-receitas::UnidadeGestoraEmitenteDeReceita": {
+    "receitas::UnidadeGestoraEmitenteDeReceita": {
       "x": 1160,
       "y": 584
     },
     "nucleo::UnidadeGestora": {
-      "x": 1600,
+      "x": 1616,
       "y": 320
     },
-    "base-receitas::UnidadeGestoraBeneficiadaDeReceita": {
+    "receitas::UnidadeGestoraBeneficiadaDeReceita": {
       "x": 1952,
       "y": 584
     },
-    "base-receitas::DocumentoContabilDeReceitaOrcamentaria": {
+    "receitas::DocumentoContabilDeReceitaOrcamentaria": {
       "x": 1544,
       "y": 384
     },
@@ -65,15 +65,15 @@
       "x": 1616,
       "y": 232
     },
-    "base-receitas::ReceitaOrcamentaria": {
-      "x": 1592,
+    "receitas::ReceitaOrcamentaria": {
+      "x": 1608,
       "y": 448
     },
-    "base-receitas::RegistroDeReceitaOrcamentaria": {
-      "x": 1568,
+    "receitas::RegistroDeReceitaOrcamentaria": {
+      "x": 1560,
       "y": 760
     },
-    "base-receitas::ClassificacaoDeReceitaOrcamentaria": {
+    "receitas::ClassificacaoDeReceitaOrcamentaria": {
       "x": 1279,
       "y": 827
     },
@@ -141,27 +141,27 @@
       "x": 2266,
       "y": 1987
     },
-    "base-receitas::DocumentoContabilDeReceita": {
+    "receitas::DocumentoContabilDeReceita": {
       "x": 1584,
       "y": 512
     },
-    "base-receitas::ClassificadorDeReceitaOrcamentaria": {
+    "receitas::ClassificadorDeReceitaOrcamentaria": {
       "x": 1416,
       "y": 832
     },
-    "base-receitas::ReceitaOrcamentariaRegistrada": {
-      "x": 1560,
-      "y": 584
+    "receitas::ReceitaOrcamentariaRegistrada": {
+      "x": 1576,
+      "y": 560
     },
-    "base-receitas::DocumentoFiscalDeReceita": {
+    "receitas::DocumentoFiscalDeReceita": {
       "x": 1424,
       "y": 784
     },
-    "base-receitas::ValorAtreladoNaReceita": {
-      "x": 1192,
-      "y": 736
+    "receitas::ValorAtreladoNaReceita": {
+      "x": 1176,
+      "y": 752
     },
-    "base-receitas::DocumentoFiscal": {
+    "receitas::DocumentoFiscal": {
       "x": 1440,
       "y": 1304
     },
@@ -169,17 +169,17 @@
       "x": 1464,
       "y": 1104
     },
-    "base-receitas::ClassificacaoDoRegistroDeReceitaOrcamentaria": {
-      "x": 1528,
-      "y": 904
+    "receitas::ClassificacaoDoRegistroDeReceitaOrcamentaria": {
+      "x": 1544,
+      "y": 984
     },
     "nucleo::FonteOrcamentaria": {
       "x": 1048,
-      "y": 328
+      "y": 312
     }
   },
   "edges": {
-    "rel:base-receitas::NaturezaDaReceita->base-receitas::DocumentoContabilDeReceitaOrcamentaria::classifica": {
+    "rel:receitas::NaturezaDaReceita->receitas::DocumentoContabilDeReceitaOrcamentaria::classifica": {
       "points": [
         {
           "x": 1451,

@@ -159,11 +159,22 @@ def exportarOptes():
                 view_file="../src/views/optes.tontoview"
         )
 
+
+def exportarAdminPublica():
+    exportar_diagramas_com_tonto_view(
+                input_path="../src/nucleo/admin-publica.tonto",
+                output_dir=_PREFIX_OUTPUT_DIR+_PREFIX_NUCLEO,
+                output_name="admin-publica",
+                view_file="../src/nucleo/views/admin-publica.tontoview"
+        )
+
 def exportarDiagramas():
     exportarNucleo()
     exportarReceitas()
     exportarDespesas()
     exportarOptes()
+
+    exportarAdminPublica()
 
 
 
